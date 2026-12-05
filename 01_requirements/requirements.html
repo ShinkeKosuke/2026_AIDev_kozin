@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなまる商店 業務改善＆ネットショップ導入 要件定義書（段階導入版）</title>
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --card: #ffffff;
+    --text: #2f2a25;
+    --muted: #6f655b;
+    --accent: #c0703a;
+    --accent-soft: #f6e7da;
+    --step1: #5f8a4e;
+    --step1-soft: #e9f1e4;
+    --step2: #3f6f9a;
+    --step2-soft: #e4edf6;
+    --line: #e8ded3;
+    --warn: #a4462f;
+    --warn-soft: #fbe9e4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  header { background: var(--accent); color: #fff; padding: 40px 24px 32px; }
+  header .inner, main { max-width: 920px; margin: 0 auto; }
+  header p { margin: 0; opacity: .9; font-size: 14px; }
+  header h1 { margin: 6px 0 8px; font-size: 28px; line-height: 1.4; }
+  nav {
+    max-width: 920px; margin: 24px auto 0; padding: 0 24px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  nav a {
+    font-size: 13px; text-decoration: none; color: var(--accent);
+    background: var(--card); border: 1px solid var(--line);
+    padding: 4px 12px; border-radius: 999px;
+  }
+  nav a:hover { background: var(--accent-soft); }
+  nav a.s1 { color: var(--step1); }
+  nav a.s2 { color: var(--step2); }
+  main { padding: 8px 24px 64px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-top: 24px;
+  }
+  section.step1 { border-top: 6px solid var(--step1); }
+  section.step2 { border-top: 6px solid var(--step2); }
+  h2 { margin: 0 0 16px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 14px; flex-shrink: 0;
+  }
+  .step1 h2 .num { background: var(--step1); }
+  .step2 h2 .num { background: var(--step2); }
+  h3 { font-size: 16px; margin: 22px 0 8px; color: var(--accent); }
+  .step1 h3 { color: var(--step1); }
+  .step2 h3 { color: var(--step2); }
+  h4 { font-size: 15px; margin: 16px 0 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  ul, ol { padding-left: 1.4em; margin: 8px 0; }
+  li { margin: 4px 0; }
+  .callout {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 6px; margin: 12px 0;
+  }
+  .callout.warn { background: var(--warn-soft); border-color: var(--warn); }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    background: var(--accent); color: #fff;
+    padding: 1px 8px; border-radius: 4px; margin-right: 4px; white-space: nowrap;
+  }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge.s1 { background: var(--step1-soft); color: var(--step1); }
+  .badge.s2 { background: var(--step2-soft); color: var(--step2); }
+  .badge.s3 { background: #eee; color: var(--muted); }
+
+  /* roadmap */
+  .roadmap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; margin: 8px 0 16px; }
+  .phase { border-radius: 12px; padding: 18px 20px; }
+  .phase.p1 { background: var(--step1-soft); border: 2px solid var(--step1); }
+  .phase.p2 { background: var(--step2-soft); border: 2px solid var(--step2); }
+  .phase .label { font-size: 13px; font-weight: 700; letter-spacing: .05em; }
+  .p1 .label { color: var(--step1); }
+  .p2 .label { color: var(--step2); }
+  .phase .title { font-size: 19px; font-weight: 700; margin: 2px 0 6px; }
+  .phase .period { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .phase ul { margin: 0; font-size: 14px; }
+  .arrow { display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--muted); }
+  .gate { text-align: center; font-size: 13px; color: var(--muted); }
+
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .goal { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .goal strong { display: block; font-size: 21px; line-height: 1.3; }
+  .step1 .goal strong { color: var(--step1); }
+  .step2 .goal strong { color: var(--step2); }
+  .goal span { font-size: 14px; color: var(--muted); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+  .flow span { background: var(--step1-soft); border-radius: 6px; padding: 2px 10px; font-size: 14px; }
+  .flow span.add { background: var(--step2-soft); }
+  .flow i { color: var(--muted); font-style: normal; }
+  .note { font-size: 14px; color: var(--muted); }
+  tr.avoid td { color: var(--warn); }
+  tr.adopt td { background: var(--step1-soft); font-weight: 600; }
+  tr.no td { color: var(--muted); }
+  .formula { background: #f7f4ef; border-radius: 6px; padding: 8px 12px; font-size: 15px; display: inline-block; margin: 4px 0; }
+  .updated { display: inline-block; background: #fff; color: var(--accent); font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-top: 8px; }
+  .checklist li { list-style: none; position: relative; }
+  .checklist { padding-left: 1.6em; }
+  .checklist li::before { content: "☐"; position: absolute; left: -1.4em; color: var(--step1); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+  @media (max-width: 640px) {
+    header h1 { font-size: 22px; }
+    section { padding: 18px 16px; }
+    .roadmap { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); }
+  }
+  @media print {
+    nav { display: none; }
+    body { background: #fff; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <p>株式会社はなまる商店 御中</p>
+    <h1>業務改善＆ネットショップ導入プロジェクト<br>要件定義書（段階導入版）</h1>
+    <p>作成日：2026年12月5日</p>
+    <span class="updated">佐藤さんのご回答・画面イメージの確認結果を反映済み</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#overview">概要</a>
+  <a href="#policy">進め方</a>
+  <a href="#issues">課題</a>
+  <a href="#step1" class="s1">STEP1</a>
+  <a href="#step2" class="s2">STEP2</a>
+  <a href="#common">共通の要件</a>
+  <a href="#tech">技術方針</a>
+  <a href="#questions">確認事項</a>
+</nav>
+
+<main>
+
+<section id="overview">
+  <h2><span class="num">1</span>プロジェクト概要</h2>
+  <table>
+    <tr><th>顧客</th><td>株式会社はなまる商店（地元の焼き菓子店）</td></tr>
+    <tr><th>規模</th><td>従業員5名、1店舗、商品15種類（クッキー・焼き菓子）</td></tr>
+    <tr><th>ご担当</th><td>佐藤美咲さん（店長兼経営者）</td></tr>
+    <tr><th>ご要望</th><td>遠方のお客様にも届けるため、ネットショップを始めたい</td></tr>
+    <tr><th>制約</th><td>費用をできるだけ抑える。IT の専門知識がなくても運営を続けられること</td></tr>
+  </table>
+
+  <h3>現状</h3>
+  <table>
+    <tr><th>商品管理</th><td>Excel</td></tr>
+    <tr><th>在庫管理</th><td>手書きノート</td></tr>
+    <tr><th>注文受付</th><td>店頭・電話（電話注文・取り置きは1日2〜3件）</td></tr>
+    <tr><th>売上管理</th><td>ノートに手書き</td></tr>
+    <tr><th>製造数の決め方</th><td>前日の売上数をもとに決めている</td></tr>
+    <tr><th>システムの利用者</th><td>主に佐藤さん（スタッフの方も使えるようにします）</td></tr>
+    <tr><th>顧客管理</th><td>なし</td></tr>
+    <tr><th>商品写真</th><td>スマートフォン</td></tr>
+    <tr><th>SNS</th><td>Instagram（商品情報を発信中）</td></tr>
+    <tr><th>ECサイト</th><td>なし</td></tr>
+  </table>
+</section>
+
+<section id="policy">
+  <h2><span class="num">2</span>進め方：2つのステップで無理なく導入します</h2>
+
+  <div class="roadmap">
+    <div class="phase p1">
+      <div class="label">STEP 1</div>
+      <div class="title">今の業務をシステム化</div>
+      <div class="period">期間の目安：1〜2か月</div>
+      <ul>
+        <li>在庫と売上を手書きノートからスマホへ</li>
+        <li>電話注文・取り置きの管理</li>
+        <li>売上と製造数の目安がすぐ分かる</li>
+        <li>Instagram 投稿文を AI で作成</li>
+        <li>ログインして、スタッフの方も入力できる</li>
+      </ul>
+    </div>
+    <div class="arrow">➜</div>
+    <div class="phase p2">
+      <div class="label">STEP 2</div>
+      <div class="title">ネットショップを開設</div>
+      <div class="period">STEP1 が定着してから</div>
+      <ul>
+        <li>日持ちする商品を、送料無料で販売</li>
+        <li>店頭・電話・ネットの在庫を一元管理</li>
+        <li>商品紹介文を AI で作成</li>
+        <li>お問い合わせ対応の支援</li>
+      </ul>
+    </div>
+  </div>
+  <p class="gate">STEP1 の記録が1か月続き、負担なく使えていることを確認してから STEP2 へ進みます</p>
+
+  <h3>この順番にする理由</h3>
+  <ol>
+    <li><strong>ネットに出す前に、在庫の数字を正確にする必要があります。</strong>手書きノートのままネット販売を始めると、在庫以上に売ってしまう「売り越し」がほぼ確実に起きます。</li>
+    <li><strong>まず「楽になった」を実感していただけます。</strong>今の業務が楽になることで、次のネットショップにも前向きに取り組めます。</li>
+    <li><strong>新しく覚えることを分けられます。</strong>業務ツールとネットショップの運営を同時に覚える負担を避けます。</li>
+    <li><strong>作業が無駄になりません。</strong>STEP1 で整える商品データと在庫の仕組みは、STEP2 でそのまま使います。</li>
+  </ol>
+
+  <div class="callout">
+    <strong>ネットショップ本体はゼロから作りません。</strong><br>
+    STEP2 では BASE / STORES など、無料で始められる既存サービスを使います。決済やセキュリティを自作するより、安く安全に始められます。
+  </div>
+</section>
+
+<section id="issues">
+  <h2><span class="num">3</span>課題の整理</h2>
+  <h3>佐藤さんのお困りごと</h3>
+  <ol>
+    <li>ネットショップの作り方が分からない</li>
+    <li>注文・在庫の管理方法が分からない</li>
+    <li>商品写真や紹介文の準備が大変</li>
+    <li>お金をかけたくない</li>
+  </ol>
+
+  <h3>今の状況から予想される困りごと</h3>
+  <table>
+    <tr><th>今の状況</th><th>起きる問題</th><th>対応</th></tr>
+    <tr><td>在庫が手書きノート</td><td>数え間違いや書き忘れ。ネット販売を始めると売り越しが起きる</td><td><span class="badge s1">STEP1</span></td></tr>
+    <tr><td>売上をノートに手書き</td><td>週・月の集計や商品ごとの比較に手間がかかる。売れ筋が見えにくい</td><td><span class="badge s1">STEP1</span></td></tr>
+    <tr><td>製造数を前日の売上だけで決めている</td><td>曜日による売れ方の違いが反映されず、作りすぎ・売り切れが起きやすい</td><td><span class="badge s1">STEP1</span></td></tr>
+    <tr><td>電話注文を手元のメモで管理</td><td>受け取り忘れや作り忘れが起きる</td><td><span class="badge s1">STEP1</span></td></tr>
+    <tr><td>商品情報が Excel</td><td>ネットショップと二重管理になる</td><td><span class="badge s1">STEP1</span> <span class="badge s2">STEP2</span></td></tr>
+    <tr><td>窓口が店頭・電話・ネットの3つになる</td><td>注文の見落としや発送忘れが起きる</td><td><span class="badge s2">STEP2</span></td></tr>
+    <tr><td>5名で製造・接客・発送</td><td>発送作業の負担で店が回らなくなる</td><td><span class="badge s2">STEP2</span></td></tr>
+    <tr><td>食品を扱う</td><td>アレルゲン表示・賞味期限・配送品質（割れ、温度）の対応が必要</td><td><span class="badge s2">STEP2</span></td></tr>
+    <tr><td>顧客管理なし</td><td>リピーター向けの施策が打てない</td><td><span class="badge s3">STEP2 以降</span></td></tr>
+  </table>
+</section>
+
+<section id="step1" class="step1">
+  <h2><span class="num">STEP 1</span>今の業務をシステム化</h2>
+
+  <h3>成功の目安</h3>
+  <div class="goals">
+    <div class="goal"><strong>ノート卒業</strong><span>在庫を毎日スマホで記録できている</span></div>
+    <div class="goal"><strong>ボタン1つ</strong><span>日別・商品別の売上が見られる</span></div>
+    <div class="goal"><strong>1日10分以内</strong><span>毎日の入力作業（売上ノートへの記入はなくなります）</span></div>
+    <div class="goal"><strong>ほぼ0円</strong><span>かかる費用</span></div>
+  </div>
+
+  <h3>1日の使い方（主に佐藤さんが運用。スタッフの方も入力できます）</h3>
+  <table>
+    <tr><th>タイミング</th><th>作業</th><th>目安時間</th></tr>
+    <tr><td>朝（製造前）</td><td>今日の製造数を確定。<strong>前日の売上数があらかじめ入っている</strong>ので、そのままか直して確定するだけ</td><td>2〜3分</td></tr>
+    <tr><td>電話を受けたとき</td><td>電話注文・取り置きを登録（1日2〜3件）</td><td>1件1分</td></tr>
+    <tr><td>閉店後</td><td>商品ごとに<strong>残った数</strong>を入力。売れた数と売上金額は自動で計算</td><td>5分</td></tr>
+  </table>
+  <div class="callout">
+    今の「前日の売上を見て製造数を決める」やり方を、そのままスマホに置き換えます。新しい考え方を覚える必要はありません。データが貯まったら「先週の同じ曜日の売上」も並べて表示し、判断の材料を増やします。
+  </div>
+
+  <h3>機能</h3>
+  <h4>A. 商品データ</h4>
+  <ul>
+    <li>商品名・価格・原材料・アレルゲン・賞味期限・内容量・保存方法・写真を管理</li>
+    <li>アレルゲンは<strong>特定原材料8品目</strong>（えび・かに・くるみ・小麦・そば・卵・乳・落花生）から選び、それ以外は「ほか」に入力</li>
+    <li><strong>賞味期限（製造日から○日）</strong>と<strong>ネットに出品するかどうか</strong>も登録
+      <ul>
+        <li>賞味期限は日付ではなく「製造日から何日か」で登録します。期限の日付は、製造日からシステムが計算します</li>
+        <li>閉店後に残った商品を、翌日も売るか廃棄するかの判断と、STEP2 で日持ちする商品だけを出品するために使います</li>
+      </ul>
+    </li>
+    <li>今お使いの Excel（15商品）からそのまま取り込み</li>
+    <li>STEP2 でネットショップに取り込みやすい形で保存</li>
+  </ul>
+
+  <h4>B. 在庫管理</h4>
+  <ul>
+    <li>朝に製造数を確定すると、在庫が増える</li>
+    <li>閉店後に残った数を入力すると、在庫がその数に合う</li>
+    <li>必要なときは、スマホから在庫数をワンタップで修正</li>
+    <li>在庫が<strong>5個以下</strong>になったら、ホームでお知らせ（数は店長が「お店の設定」の画面で変えられます）</li>
+    <li>在庫を直したときは、だれがいつ直したかを記録</li>
+  </ul>
+
+  <h4>C. 注文管理（電話注文・取り置き）</h4>
+  <ul>
+    <li>お客様名・連絡先・商品・数・受け取り日を登録（受け取り時間とメモも、必要なときだけ入力できます）</li>
+    <li>1日2〜3件なので、<strong>1画面で見渡せる簡単な一覧</strong>にします</li>
+    <li>注文の状態を管理
+      <div class="flow"><span>受付</span><i>→</i><span>準備完了</span><i>→</i><span>受け渡し済み</span></div>
+    </li>
+    <li>「今日受け渡す分」と、取り置き分を足した「明日作る数」を表示</li>
+  </ul>
+
+  <h4>D. 売上管理</h4>
+  <ul>
+    <li>閉店後に残った数を入力するだけで、売れた数を自動計算
+      <div class="formula">売れた数 ＝ 前日の残り ＋ 今日作った数 − 閉店時の残り − 廃棄した数</div>
+    </li>
+    <li>売上金額（売れた数 × 価格）も自動計算</li>
+    <li>日別・週別・月別、商品別の売上を集計して表示</li>
+    <li>曜日ごとの売れ方を、製造数を決める参考に</li>
+  </ul>
+
+  <h4>E. Instagram 投稿の支援</h4>
+  <ul>
+    <li><span class="tag">AI</span>商品情報から、Instagram の投稿文とハッシュタグの案を作成</li>
+    <li>今すでにお使いなので、STEP1 からすぐ効果が出ます</li>
+  </ul>
+
+  <h4>F. ログイン・利用者の管理</h4>
+  <ul>
+    <li>ログインID とパスワードでログイン。「このスマホではログインしたままにする」を選べるので、毎日の手間は増えません（30日間そのまま使えます）</li>
+    <li>パスワードを5回続けてまちがえると、10分間ログインできなくなります（なりすましを防ぐため）</li>
+    <li>店長は、利用者の追加・役割の変更・パスワードの作り直しができます</li>
+    <li>役割は2つだけのシンプルな作りにします
+      <table>
+        <tr><th>役割</th><th>できること</th></tr>
+        <tr><td>店長</td><td>すべての操作（売上を見る、商品の登録・在庫の修正、Instagram 投稿文の下書き、利用者の管理、お店の設定を含む）</td></tr>
+        <tr><td>スタッフ</td><td>製造数・注文・閉店後の残りの数の入力、商品と在庫を見る（売上・商品の登録・在庫の修正・Instagram 投稿文の下書き・利用者の管理・お店の設定はできません）</td></tr>
+      </table>
+    </li>
+    <li>パスワードを忘れたときは、店長が新しいパスワードを作り直します</li>
+  </ul>
+
+  <h4>G. お店の設定</h4>
+  <ul>
+    <li>定休日は<strong>水曜</strong>として登録します（変わったときは、店長が「お店の設定」の画面で直せます）。前の営業日の売上を出すときや、受け取り日を選ぶときに使います</li>
+  </ul>
+
+  <h3>店頭売上の入力方法（決定：閉店後に残りの数を入力）</h3>
+  <p>今は売上をノートに手書きされていて、レジからデータを出すことができないため、一番手間の少ない「閉店後に残りの数を入力」する方法に決めました。</p>
+  <table>
+    <tr><th>方法</th><th>内容</th><th>手間</th><th>判断</th></tr>
+    <tr class="adopt"><td>閉店後に残りの数を入力</td><td>残った数を入力すると、売れた数を自動計算</td><td>小さい</td><td>採用</td></tr>
+    <tr class="no"><td>閉店後にまとめて入力</td><td>商品ごとの売れた数を数えて1日1回入力</td><td>小さい〜中</td><td>売れた数を数える手間がかかる</td></tr>
+    <tr class="no"><td>レジと連携</td><td>レジのデータを取り込み</td><td>最小</td><td>レジにデータ出力がない</td></tr>
+    <tr class="avoid"><td>売れるたびに入力</td><td>1個売れるたびにスマホで入力</td><td>大きい</td><td>手間が増えるため不採用</td></tr>
+  </table>
+  <div class="callout">
+    この方法では、試食や割れで減った分も「売れた数」に入ってしまいます。そのため<strong>試食・割れなどで減った数を入力する欄</strong>を用意します（入力しなくても使えます）。
+  </div>
+
+  <h3>前日の残りの扱い（決定：賞味期限で自動判断）</h3>
+  <p>閉店後に残った商品は、商品ごとに登録した賞味期限をもとに、システムが自動で分けます。追加の入力は必要ありません。</p>
+  <table>
+    <tr><th>閉店後に入力した日</th><th>扱い</th></tr>
+    <tr class="adopt"><td>賞味期限内（期限の当日を含む）</td><td><strong>翌日も販売</strong>（翌日の「前日の残り」になります）</td></tr>
+    <tr class="avoid"><td>賞味期限切れ</td><td><strong>廃棄</strong>（売れた数には含めず、廃棄した数として記録します）</td></tr>
+  </table>
+  <div class="callout">
+    製造日の違う残りが混ざっているときは、古いものから先に売れたものとして計算します。閉店後の入力画面には、商品ごとに「明日も販売」「廃棄」と表示されます。
+  </div>
+
+  <h3>STEP2 へ進む目安</h3>
+  <ul class="checklist">
+    <li>在庫と売上の記録が、1か月毎日続いている</li>
+    <li>毎日の入力が佐藤さんの負担になっていない</li>
+    <li>システム上の在庫数と、実際の在庫数が合っている</li>
+  </ul>
+</section>
+
+<section id="step2" class="step2">
+  <h2><span class="num">STEP 2</span>ネットショップを開設</h2>
+
+  <h3>決まっている条件</h3>
+  <table>
+    <tr><th>想定注文数</th><td>1日3件ほど</td></tr>
+    <tr><th>出品する商品</th><td>日持ちする商品だけ</td></tr>
+    <tr><th>配送</th><td>常温</td></tr>
+    <tr><th>送料</th><td>お店が負担（お客様には「送料無料」とご案内）</td></tr>
+    <tr><th>ギフト対応</th><td>なし（のし・包装は行わない）</td></tr>
+  </table>
+
+  <h3>成功の目安</h3>
+  <div class="goals">
+    <div class="goal"><strong>10分以内</strong><span>商品1つをネットショップへ登録</span></div>
+    <div class="goal"><strong>売り越しゼロ</strong><span>店頭・電話・ネットの在庫が1か所で分かる</span></div>
+    <div class="goal"><strong>1日15分</strong><span>ネット注文（1日3件ほど）の確認と発送準備</span></div>
+    <div class="goal"><strong>月数千円以内</strong><span>かかる費用</span></div>
+  </div>
+
+  <div class="callout warn">
+    <strong>送料をお店が負担する場合の注意</strong><br>
+    注文1件ごとに送料がかかるため、安い商品が1個だけ注文されると赤字になるおそれがあります。<strong>「◯円以上で注文できる」という最低注文金額</strong>や、<strong>詰め合わせセット</strong>の販売をおすすめします。また、送料を引いたあとの利益が分かるように、ネット注文の送料も記録します。
+  </div>
+
+  <h3>機能</h3>
+  <h4>A. ネットショップ開設（既存サービスを利用）</h4>
+  <ul>
+    <li>BASE / STORES など無料で始められるサービスで開設</li>
+    <li>STEP1 の商品データから、<strong>ネットに出品する商品だけ</strong>を取り込んで出品</li>
+    <li>決済・カート・配送伝票は、そのサービスの機能を利用</li>
+  </ul>
+
+  <h4>B. 注文・在庫の一元管理（STEP1 のツールを拡張）</h4>
+  <ul>
+    <li>ネット注文も STEP1 の注文画面に集約。1日3件ほどなので、<strong>手入力または CSV 取り込みで十分</strong>です（自動連携は注文が増えてから検討）</li>
+    <li>注文の状態に「発送」を追加
+      <div class="flow"><span>受付</span><i>→</i><span>製造</span><i>→</i><span class="add">発送準備</span><i>→</i><span class="add">発送済み</span></div>
+    </li>
+    <li>「今日発送する分」を一覧表示</li>
+    <li>ネットショップと店頭の在庫数を合わせる</li>
+  </ul>
+
+  <h4>C. 商品紹介文の作成</h4>
+  <ul>
+    <li><span class="tag">AI</span>写真と簡単なメモから、ネットショップ用の紹介文の下書きを作成</li>
+  </ul>
+
+  <h4>D. お客様対応</h4>
+  <ul>
+    <li>よくある質問（送料無料・日持ち・アレルギー・届くまでの日数など）を用意。ギフト対応をしていないことも記載</li>
+    <li><span class="tag">AI</span>お問い合わせへの返信文の下書きを作成（送信は必ず確認してから）</li>
+    <li>購入されたお客様の簡単な台帳</li>
+  </ul>
+
+  <h4>E. 集客</h4>
+  <ul>
+    <li>Instagram のプロフィールからネットショップへご案内</li>
+    <li>Instagram ショッピング機能との連携を検討</li>
+  </ul>
+
+  <h3>ショップ公開前に必要なこと</h3>
+  <ul>
+    <li>特定商取引法に基づく表記（事業者名、住所、連絡先、返品の条件など）</li>
+    <li>食品表示（原材料、アレルゲン、賞味期限、保存方法、製造者）</li>
+    <li>配送の準備（割れを防ぐ梱包材、配送できる地域、届くまでの日数を考えた賞味期限の確認）</li>
+    <li>菓子製造業の許可がネット販売にも対応しているか</li>
+  </ul>
+</section>
+
+<section id="common">
+  <h2><span class="num">4</span>共通の要件（STEP1・STEP2）</h2>
+  <table>
+    <tr><th>使いやすさ</th><td>スマホだけで操作できる。専門用語を使わない。ボタンや文字は大きく</td></tr>
+    <tr><th>費用</th><td>無料、または安いサービスを選ぶ</td></tr>
+    <tr><th>安全性</th><td>カード情報は扱わない（決済はネットショップのサービスに任せる）。お客様の個人情報は必要な分だけ保存する。パスワードはそのままの形では保存しない</td></tr>
+    <tr><th>続けやすさ</th><td>エンジニアがいなくても運用を続けられる仕組みにする</td></tr>
+    <tr><th>AI の使い方</th><td>AI は「下書き係」。出力は必ず人が確認してから使う</td></tr>
+  </table>
+  <div class="callout warn">
+    <strong>アレルゲン・原材料・賞味期限など、安全に関わる情報は AI に作らせません。</strong>登録したデータをそのまま使います。
+  </div>
+</section>
+
+<section id="tech">
+  <h2><span class="num">5</span>技術方針</h2>
+  <ul>
+    <li>スマホのブラウザで動く Web アプリとして作る（アプリのインストールは不要）</li>
+    <li>まずは開発用のパソコン（ローカル環境）で動くものを作り、画面と使い勝手を確かめていただきます</li>
+    <li>使う仕組み：Docker（まとめて起動）、nginx（Web サーバー）、Next.js（アプリ）、MySQL（データベース）。いずれも無料のソフトです</li>
+    <li>STEP1 の仕組みは、STEP2 の拡張（ネット注文の追加、発送管理、ネットショップとの連携）を前提に設計する</li>
+    <li>AI 機能には Claude API を使う（お使いいただく費用は、Instagram の下書き1回あたり1円未満）</li>
+    <li>お店で実際に使うときのサーバー（公開先）は、STEP1 の画面を確かめていただいたあとに、費用と合わせてご相談します</li>
+    <li>技術の詳しい内容は <code>02_design/tech_proposal.html</code> にまとめています</li>
+    <li>画面ごとの設計書と画面遷移図を <code>02_design/screens/</code> にまとめています</li>
+  </ul>
+</section>
+
+<section id="questions">
+  <h2><span class="num">6</span>佐藤さんへの確認事項</h2>
+  <h3>いただいたご回答</h3>
+  <table>
+    <tr><th>ご質問</th><th>ご回答</th><th>反映した内容</th></tr>
+    <tr><td>店頭の売上の記録方法</td><td>ノートに記載</td><td>閉店後に残りの数を入力する方法に決定</td></tr>
+    <tr><td>製造数の決め方</td><td>前日の売上数から決めている</td><td>前日の売上数を、製造数の初期値として表示</td></tr>
+    <tr><td>電話注文・取り置きの件数</td><td>1日2〜3件</td><td>1画面で見渡せる簡単な一覧に</td></tr>
+    <tr><td>システムを使う人</td><td>当面は佐藤さんのみ（画面イメージの確認で、スタッフの方も使えるように変更）</td><td>ログインと利用者の管理を追加。役割は店長・スタッフの2つ</td></tr>
+    <tr><td>ネット注文の想定件数</td><td>1日3件ほど</td><td>手入力または CSV 取り込みで対応</td></tr>
+    <tr><td>出品する商品</td><td>日持ちする商品に絞る</td><td>商品ごとに「ネットに出品するか」を登録</td></tr>
+    <tr><td>配送と送料</td><td>常温で問題なし。送料はお店負担</td><td>最低注文金額やセット販売をご提案</td></tr>
+    <tr><td>ギフト対応</td><td>なし</td><td>ギフト機能は作らない</td></tr>
+    <tr><td>閉店時に残った商品の扱い</td><td>賞味期限内なら翌日も販売、期限切れなら廃棄</td><td>商品に賞味期限（製造日から○日）を登録し、自動で判断</td></tr>
+    <tr><td>画面設計で決めた点</td><td>問題なし</td><td>スタッフの方が使える範囲、定休日（水曜）、ログインのきまり、在庫のお知らせ（5個以下）、注文の受け取り時間とメモ、アレルゲン8品目</td></tr>
+  </table>
+
+  <h3>追加で教えていただきたいこと</h3>
+  <h4>STEP1 を始める前に</h4>
+  <ol>
+    <li>試食や割れはどのくらいありますか？</li>
+    <li>今お使いの商品管理の Excel には、どんな項目が入っていますか？</li>
+  </ol>
+  <h4>STEP2 を始める前に</h4>
+  <ol start="3">
+    <li>ネットに出品する日持ち商品はどれですか？（賞味期限は STEP1 で登録したものを使います）</li>
+    <li>送料をお店が負担するにあたり、最低注文金額や詰め合わせセットを設けますか？</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>はなまる商店 業務改善＆ネットショップ導入プロジェクト 要件定義書（段階導入版）</footer>
+
+</body>
+</html>

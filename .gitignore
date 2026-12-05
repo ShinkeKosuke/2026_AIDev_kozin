@@ -1,0 +1,10 @@
+node_modules/
+.next/
+generated/
+.env
+backups/
+*.log
+next-env.d.ts
+*.tsbuildinfo
+# コンテナが 04_test/unit をマウントするために作る空のフォルダ
+03_implementation/tests/

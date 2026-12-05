@@ -1,0 +1,247 @@
+// はなまる商店 業務ツール（STEP1）のテーブル定義
+// 画面設計書の「データの一覧」（docs/screens/README.md）に対応する。
+// 変更したら：docker compose exec app npx prisma migrate dev --name <変更の名前>
+//
+// 日付の持ち方：
+//   ・営業日の日付（製造日・期限日・受け取り日・記録の日付）は "YYYY-MM-DD" の文字で持つ（CHAR(10)）。
+//     日本時間の日付をそのまま保存し、時差によるずれを防ぐため。
+//   ・登録日時などの時刻は DATETIME（UTC）で持つ。
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+/// 役割：店長／スタッフ（CLAUDE.md 4-3 F）
+enum Role {
+  MANAGER
+  STAFF
+}
+
+/// 注文の窓口：店頭／電話／ネット（STEP1 は電話だけを使う）
+enum OrderChannel {
+  STORE
+  PHONE
+  ONLINE
+}
+
+/// 注文の状態：受付 → 準備完了 → 受け渡し済み、ほかに取り消し
+/// （STEP2 で「発送準備」「発送済み」を足す）
+enum OrderStatus {
+  RECEIVED
+  READY
+  HANDED_OVER
+  CANCELLED
+}
+
+/// 利用者（SCR-09）
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String    @db.VarChar(20)
+  loginId      String    @unique @map("login_id") @db.VarChar(20)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  role         Role      @default(STAFF)
+  active       Boolean   @default(true)
+  /// 続けてパスワードをまちがえた回数（5回で10分ロック）
+  failedCount  Int       @default(0) @map("failed_count")
+  lockedUntil  DateTime? @map("locked_until")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  sessions         Session[]
+  productions      DailyProduction[]
+  closings         DailyClosing[]
+  orders           Order[]
+  stockAdjustments StockAdjustment[]
+
+  @@map("users")
+}
+
+/// ログイン状態（SCR-00）。id はブラウザに渡すトークンのハッシュ
+model Session {
+  id         String   @id @db.Char(64)
+  userId     Int      @map("user_id")
+  /// 「ログインしたままにする」を選んだか
+  persistent Boolean  @default(false)
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+/// 商品（SCR-07・SCR-10）
+model Product {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(30)
+  /// 税込価格（円）
+  price         Int
+  /// 賞味期限：製造日から何日か（期限日 ＝ 製造日 ＋ この日数）
+  shelfLifeDays Int      @map("shelf_life_days")
+  /// 特定原材料8品目のうち含むもの（例：["wheat","egg","milk"]）
+  allergens     Json
+  /// 8品目以外のアレルゲン（例：アーモンド）
+  allergenOther String?  @map("allergen_other") @db.VarChar(50)
+  ingredients   String   @db.VarChar(200)
+  content       String   @db.VarChar(30)
+  storage       String   @db.VarChar(50)
+  photoPath     String?  @map("photo_path") @db.VarChar(255)
+  /// ネット出品の対象（STEP2 で使う）
+  onlineTarget  Boolean  @default(false) @map("online_target")
+  /// 販売中か（販売をやめた商品は false。データは消さない）
+  onSale        Boolean  @default(true) @map("on_sale")
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  lots             Lot[]
+  productions      DailyProduction[]
+  closings         DailyClosing[]
+  orderItems       OrderItem[]
+  stockAdjustments StockAdjustment[]
+
+  @@map("products")
+}
+
+/// 製造ロット。在庫はロットの残り数の合計
+model Lot {
+  id           Int      @id @default(autoincrement())
+  productId    Int      @map("product_id")
+  /// 製造日（YYYY-MM-DD）
+  madeOn       String   @map("made_on") @db.Char(10)
+  /// 期限日（YYYY-MM-DD）＝ 製造日 ＋ 賞味期限の日数
+  expiresOn    String   @map("expires_on") @db.Char(10)
+  qtyMade      Int      @map("qty_made")
+  qtyRemaining Int      @map("qty_remaining")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([productId, madeOn])
+  @@map("lots")
+}
+
+/// 製造数（SCR-02）。日付と商品で1行
+model DailyProduction {
+  id            Int      @id @default(autoincrement())
+  date          String   @db.Char(10)
+  productId     Int      @map("product_id")
+  qty           Int
+  confirmedById Int      @map("confirmed_by")
+  confirmedAt   DateTime @default(now()) @map("confirmed_at")
+
+  product     Product @relation(fields: [productId], references: [id])
+  confirmedBy User    @relation(fields: [confirmedById], references: [id])
+
+  @@unique([date, productId])
+  @@map("daily_production")
+}
+
+/// 閉店後の記録（SCR-05）。日付と商品で1行。価格と売上金額を記録として残す
+model DailyClosing {
+  id            Int      @id @default(autoincrement())
+  date          String   @db.Char(10)
+  productId     Int      @map("product_id")
+  /// 前日の残り（明日も販売にした分）
+  carriedOver   Int      @map("carried_over")
+  /// 今日の製造数
+  produced      Int
+  /// 並べた数 ＝ 前日の残り ＋ 今日の製造数
+  displayed     Int
+  /// 閉店時の残り（入力値）
+  leftover      Int
+  /// 残りのうち明日も販売する数
+  carryNext     Int      @map("carry_next")
+  /// 残りのうち期限切れで廃棄した数
+  wasteExpired  Int      @map("waste_expired")
+  /// 試食・割れなど（任意入力）
+  wasteOther    Int      @default(0) @map("waste_other")
+  /// 売れた数 ＝ 並べた数 − 残り − 試食・割れなど
+  sold          Int
+  /// その日の価格（円）
+  price         Int
+  /// 売上金額 ＝ 売れた数 × 価格
+  salesAmount   Int      @map("sales_amount")
+  /// 確定前のロットの残り（[{id, qtyRemaining}]）。店長が確定をやり直すときに元に戻すため
+  lotsBefore    Json     @map("lots_before")
+  confirmedById Int      @map("confirmed_by")
+  confirmedAt   DateTime @default(now()) @map("confirmed_at")
+
+  product     Product @relation(fields: [productId], references: [id])
+  confirmedBy User    @relation(fields: [confirmedById], references: [id])
+
+  @@unique([date, productId])
+  @@map("daily_closing")
+}
+
+/// 注文（SCR-03・SCR-04）
+model Order {
+  id           Int          @id @default(autoincrement())
+  channel      OrderChannel @default(PHONE)
+  customerName String       @map("customer_name") @db.VarChar(20)
+  phone        String       @db.VarChar(20)
+  /// 受け取り日（YYYY-MM-DD）
+  pickupDate   String       @map("pickup_date") @db.Char(10)
+  /// 受け取り時間（HH:MM、任意）
+  pickupTime   String?      @map("pickup_time") @db.Char(5)
+  status       OrderStatus  @default(RECEIVED)
+  memo         String?      @db.VarChar(100)
+  /// 合計金額（円）
+  total        Int
+  createdById  Int          @map("created_by")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  items     OrderItem[]
+  createdBy User        @relation(fields: [createdById], references: [id])
+
+  @@index([pickupDate, status])
+  @@map("orders")
+}
+
+/// 注文の明細。登録時の価格を残す
+model OrderItem {
+  id        Int @id @default(autoincrement())
+  orderId   Int @map("order_id")
+  productId Int @map("product_id")
+  qty       Int
+  /// 登録時の価格（円）
+  price     Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+/// 在庫修正の記録（SCR-07）
+model StockAdjustment {
+  id        Int      @id @default(autoincrement())
+  productId Int      @map("product_id")
+  /// 増減（＋1 ／ −1 など）
+  diff      Int
+  userId    Int      @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  product Product @relation(fields: [productId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@map("stock_adjustments")
+}
+
+/// 設定（お知らせする在庫数、定休日など）
+model Setting {
+  key       String   @id @db.VarChar(50)
+  value     String   @db.VarChar(255)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("settings")
+}

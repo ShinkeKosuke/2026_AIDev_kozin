@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-01 ホーム（今日やること） 画面設計書</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">SCR-01・画面設計書</span>ホーム（今日やること）</h1>
+<div class="meta"><div><b>画面ID</b>SCR-01</div><div><b>紙芝居の番号</b>①</div><div><b>使う人</b>店長・スタッフ</div><div><b>対象</b>STEP1</div><div><b>更新日</b>2026-12-05</div></div>
+<h2>1. 目的</h2><p>今日やる3つの作業（朝の製造数・注文の受け渡し・閉店後の入力）と、その進み具合を1画面で見せる。ここから各作業の画面へ進む。</p>
+<h2>2. 使うタイミング</h2><p>ログイン直後。1日に何度も戻ってくる起点の画面。</p>
+<h2>3. 関連する要件</h2><ul><li>CLAUDE.md 4-2 1日の使い方</li><li>CLAUDE.md 4-3 B 在庫が少なくなったら知らせる</li></ul>
+<h2>4. 画面のレイアウト（上から順）</h2><div class="box"><table><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody><tr><td>ヘッダー</td><td>今日の日付と曜日・ログイン中の人の名前、「利用者 ›」「設定 ›」（店長だけ）、見出し「今日やること」</td></tr><tr><td>作業カード（朝）</td><td>「今日の製造数を決める」と状態（まだ／確定済み）</td></tr><tr><td>作業カード（注文）</td><td>「今日お渡しする注文」と件数、いちばん早い受け取り時間とお客様名</td></tr><tr><td>作業カード（閉店後）</td><td>「閉店後：残った数を入力」と状態（閉店後／入力済み）</td></tr><tr><td>お知らせ</td><td>在庫が少ない商品（あるときだけ）</td></tr><tr><td>昨日の売上</td><td>昨日の売上合計と「くわしく見る ›」（店長だけ）</td></tr><tr><td>ボタン</td><td>＋ 電話注文を登録する</td></tr><tr><td>タブバー</td><td>共通（ホームを選択中）</td></tr></tbody></table></div>
+<h2>5. 表示項目</h2><div class="box"><table><thead><tr><th>項目</th><th>内容・データのもと</th><th>備考</th></tr></thead><tbody><tr><td>今日の日付</td><td>端末の日付（日本時間）</td><td>例：12月5日（土）</td></tr><tr><td>ログイン中の人</td><td>利用者の名前</td><td>例：佐藤さん</td></tr><tr><td>朝の作業の状態</td><td>今日の製造数が確定済みか</td><td>まだ：オレンジ文字／確定済み：チェックと「確定済み」</td></tr><tr><td>今日お渡しの件数</td><td>受け取り日が今日で、状態が「受付」か「準備完了」の注文の件数</td><td>—</td></tr><tr><td>今日お渡しの補足</td><td>その中でいちばん早い受け取り時間と、お客様名「ほか」</td><td>時間の入っていない注文は後ろに並べる</td></tr><tr><td>閉店後の作業の状態</td><td>今日の閉店後の入力が確定済みか</td><td>—</td></tr><tr><td>在庫が少ない商品</td><td>今の在庫数が「お知らせする数」以下の商品名と在庫数</td><td>販売中の商品だけ。最大3件、ほかは「ほか○件」</td></tr><tr><td>昨日の売上</td><td>前の営業日の売上金額の合計</td><td>店長だけ表示。定休日をとばして前の営業日を出す</td></tr></tbody></table></div>
+<h2>6. 入力項目</h2><p>なし（入力欄はない）</p>
+<h2>7. 操作と画面遷移</h2><div class="box"><table><thead><tr><th>操作</th><th>動作</th><th>遷移先</th></tr></thead><tbody><tr><td>朝の作業カード</td><td>製造数の画面を開く</td><td><a href="SCR-02_production.html">SCR-02</a> 今日の製造数</td></tr><tr><td>注文の作業カード</td><td>注文一覧を開く</td><td><a href="SCR-04_orders.html">SCR-04</a> 注文一覧</td></tr><tr><td>閉店後の作業カード</td><td>残った数の入力画面を開く</td><td><a href="SCR-05_closing.html">SCR-05</a> 閉店後の残数入力</td></tr><tr><td>くわしく見る ›</td><td>売上画面を開く（店長だけ）</td><td><a href="SCR-06_sales.html">SCR-06</a> 売上</td></tr><tr><td>＋ 電話注文を登録する</td><td>注文の登録画面を新しく開く</td><td><a href="SCR-03_order-form.html">SCR-03</a> 電話注文の登録</td></tr><tr><td>利用者 ›</td><td>利用者の管理画面を開く（店長だけ）</td><td><a href="SCR-09_users.html">SCR-09</a> 利用者の管理</td></tr><tr><td>設定 ›</td><td>お店の設定画面を開く（店長だけ）</td><td><a href="SCR-11_settings.html">SCR-11</a> お店の設定</td></tr><tr><td>タブバー</td><td>共通（index を参照）</td><td><a href="SCR-01_home.html">SCR-01</a> / 04 / 06 / 07</td></tr></tbody></table></div>
+<h2>8. 処理・業務ルール</h2><ol><li>今の在庫 ＝ 製造ロットの残り数の合計（前日から回した分 ＋ 今日作った分）。</li><li>「お知らせする数」は設定値（初期値 5。<a href="SCR-11_settings.html">SCR-11</a> で変える）。商品ごとには持たない。</li><li>画面を開いたときと、ほかの画面から戻ったときに最新の状態を読み直す。</li></ol>
+<h2>9. メッセージ</h2><div class="box"><table><thead><tr><th>場面</th><th>表示する文言・動き</th></tr></thead><tbody><tr><td>在庫の少ない商品がない</td><td>お知らせ欄を表示しない</td></tr><tr><td>今日お渡しの注文がない</td><td>「今日お渡しする注文はありません」と表示し、件数は 0</td></tr></tbody></table></div>
+<h2>10. 使うデータ</h2><div class="box"><table><thead><tr><th>データ</th><th>読む／書く</th><th>内容</th></tr></thead><tbody><tr><td>製造数（daily_production）</td><td>読む</td><td>今日の製造数が確定済みか</td></tr><tr><td>注文（orders）</td><td>読む</td><td>今日お渡しの注文</td></tr><tr><td>閉店後の記録（daily_closing）</td><td>読む</td><td>今日の入力が確定済みか、昨日の売上</td></tr><tr><td>製造ロット（lots）・商品（products）</td><td>読む</td><td>今の在庫</td></tr><tr><td>設定（settings）</td><td>読む</td><td>お知らせする数</td></tr></tbody></table></div><p>データの全体は <a href="index.html#data">画面設計書の一覧の「データの一覧」</a> を参照。</p>
+<h2>11. 権限</h2><ul><li>スタッフには「昨日の売上」「利用者 ›」「設定 ›」を表示しない。</li></ul>
+<h2>12. STEP2 での拡張（今は作らない）</h2><ul class="s2"><li>作業カードに「今日発送する分」を追加する。</li></ul>
+<h2>13. 未決事項・補足</h2><p>なし</p>
+<nav class="pager" aria-label="前後の画面"><a href="SCR-00_login.html">← SCR-00 ログイン</a><a href="SCR-02_production.html">SCR-02 今日の製造数 →</a></nav>
+</main>
+</body>
+</html>

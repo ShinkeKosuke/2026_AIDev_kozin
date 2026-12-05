@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-10 商品の登録 画面設計書</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">SCR-10・画面設計書</span>商品の登録</h1>
+<div class="meta"><div><b>画面ID</b>SCR-10</div><div><b>紙芝居の番号</b>⑩</div><div><b>使う人</b>店長</div><div><b>対象</b>STEP1</div><div><b>更新日</b>2026-12-05</div></div>
+<h2>1. 目的</h2><p>商品の情報を登録・変更する。賞味期限（製造日から○日）は、閉店後の残りを「明日も販売」か「廃棄」かに分けるのに使う。</p>
+<h2>2. 使うタイミング</h2><p>新しい商品を出すとき、価格や原材料が変わったとき。</p>
+<h2>3. 関連する要件</h2><ul><li>CLAUDE.md 4-3 A 商品データ</li><li>CLAUDE.md 4-4 前日の残りの扱い</li><li>CLAUDE.md 6章 安全に関わる情報は登録データをそのまま使う</li></ul>
+<h2>4. 画面のレイアウト（上から順）</h2><div class="box"><table><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody><tr><td>ヘッダー</td><td>‹ もどる、見出し「商品の登録」（変更のときは「商品の変更」）、商品名。変更のときは右上に「投稿文をつくる ›」</td></tr><tr><td>写真と基本</td><td>写真（＋ 写真／写真を変える・写真をはずす）、商品名、価格（税込）</td></tr><tr><td>賞味期限</td><td>「賞味期限：製造日から ○ 日」と、残りの扱いの説明（目立つ枠）</td></tr><tr><td>アレルゲン</td><td>含むものに印（特定原材料8品目＋ほか）</td></tr><tr><td>詳細</td><td>原材料、内容量、保存方法</td></tr><tr><td>ネット出品</td><td>ネット出品の対象にする（STEP2 で使います）</td></tr><tr><td>ボタン</td><td>登録する（変更のときは「変更を保存する」と「この商品の販売をやめる」。販売をやめた商品は「販売を再開する」）</td></tr><tr><td>タブバー</td><td>共通（商品を選択中）</td></tr></tbody></table></div>
+<h2>5. 表示項目</h2><div class="box"><table><thead><tr><th>項目</th><th>内容・データのもと</th><th>備考</th></tr></thead><tbody><tr><td>残りの扱いの説明</td><td>固定の文言</td><td>「閉店後の残りは、入力日が期限内なら『明日も販売』、期限切れなら自動で『廃棄』にします。」</td></tr><tr><td>販売をやめている案内</td><td>販売中かどうか</td><td>販売をやめた商品を開いたとき「この商品は販売をやめています。製造数・閉店後・注文の一覧には出ません。」</td></tr></tbody></table></div>
+<h2>6. 入力項目</h2><div class="box"><table><thead><tr><th>項目</th><th>種類</th><th>必須</th><th>初期値</th><th>入力チェック</th><th>エラー時の文言</th></tr></thead><tbody><tr><td>写真</td><td>画像（カメラまたは写真から選ぶ）</td><td>任意</td><td>なし</td><td>JPEG・PNG、10MB まで。保存時に長い辺 1,200px に縮める</td><td>この写真は使えません（10MBまでのJPEGかPNG）</td></tr><tr><td>商品名</td><td>文字</td><td>必須</td><td>空</td><td>1〜30文字。販売中の商品と同じ名前は不可</td><td>商品名を入れてください／同じ名前の商品がもう販売中です</td></tr><tr><td>価格（税込）</td><td>数字</td><td>必須</td><td>空</td><td>1〜99,999 の整数（全角の数字や「円」「,」も読む）</td><td>価格を数字で入れてください</td></tr><tr><td>賞味期限の日数</td><td>数字</td><td>必須</td><td>空</td><td>1〜365 の整数</td><td>賞味期限を製造日からの日数で入れてください</td></tr><tr><td>アレルゲン</td><td>チェックボックス（えび・かに・くるみ・小麦・そば・卵・乳・落花生）</td><td>任意</td><td>すべてオフ</td><td>—</td><td>—</td></tr><tr><td>アレルゲン（ほか）</td><td>文字</td><td>任意</td><td>空</td><td>50文字まで（例：アーモンド）</td><td>—</td></tr><tr><td>原材料</td><td>文字</td><td>必須</td><td>空</td><td>200文字まで</td><td>原材料を入れてください</td></tr><tr><td>内容量</td><td>文字</td><td>必須</td><td>空</td><td>30文字まで（例：1個、5枚入り）</td><td>内容量を入れてください</td></tr><tr><td>保存方法</td><td>文字</td><td>必須</td><td>空</td><td>50文字まで</td><td>保存方法を入れてください</td></tr><tr><td>ネット出品の対象</td><td>チェックボックス</td><td>任意</td><td>オフ</td><td>—</td><td>—</td></tr></tbody></table></div>
+<h2>7. 操作と画面遷移</h2><div class="box"><table><thead><tr><th>操作</th><th>動作</th><th>遷移先</th></tr></thead><tbody><tr><td>＋ 写真</td><td>カメラを起動するか、写真を選ぶ</td><td>—</td></tr><tr><td>写真をはずす</td><td>登録した写真を外す（保存したときに消える）</td><td>—</td></tr><tr><td>登録する</td><td>入力をチェックして商品を保存する</td><td><a href="SCR-07_products.html">SCR-07</a> 商品と在庫</td></tr><tr><td>変更を保存する</td><td>変更を保存する</td><td><a href="SCR-07_products.html">SCR-07</a> 商品と在庫</td></tr><tr><td>この商品の販売をやめる</td><td>確認のあと、販売中をオフにする（データは消さない）</td><td><a href="SCR-07_products.html">SCR-07</a> 商品と在庫</td></tr><tr><td>販売を再開する</td><td>販売をやめた商品を、販売中に戻す</td><td><a href="SCR-07_products.html">SCR-07</a> 商品と在庫</td></tr><tr><td>投稿文をつくる ›（変更のときだけ）</td><td>この商品の Instagram 投稿文の下書き画面を開く</td><td><a href="SCR-08_instagram.html">SCR-08</a> Instagram 投稿文の下書き</td></tr><tr><td>‹ もどる</td><td>保存せずに戻る（入力していたら確認する）</td><td><a href="SCR-07_products.html">SCR-07</a> 商品と在庫</td></tr></tbody></table></div>
+<h2>8. 処理・業務ルール</h2><ol><li>期限日 ＝ 製造日 ＋ 賞味期限の日数（例：12/5 製造・3日 → 期限 12/8）</li><li>賞味期限の日数を変えたときは、これから作るロットにだけ使う。すでにあるロットの期限日は変えない。</li><li>価格を変えたときは、変更した日の閉店後の記録から新しい価格を使う。過去の売上や登録済みの注文の金額は変えない。</li><li>アレルゲン・原材料・賞味期限は、AI に作らせない（入力は人だけ）。</li><li>販売をやめた商品は、製造数・閉店後・注文の一覧に出さない。在庫が残っているときは、やめる前に知らせる。</li><li>販売をやめた商品は、変更の画面から再開できる。ただし、同じ名前の商品がもう販売中のときは再開しない（名前を変えてから再開する）。</li><li>写真は、中身が JPEG か PNG かを確かめてから、長い辺 1,200px の JPEG にして保存する。写真を変えたり外したりしたら、前の写真のファイルは消す。</li><li>新しい商品は、一覧のいちばん下に並べる。</li></ol>
+<h2>9. メッセージ</h2><div class="box"><table><thead><tr><th>場面</th><th>表示する文言・動き</th></tr></thead><tbody><tr><td>登録したとき</td><td>商品を登録しました。</td></tr><tr><td>変更を保存したとき</td><td>変更を保存しました。</td></tr><tr><td>販売をやめたとき</td><td>販売をやめました。製造数・閉店後・注文の一覧には出なくなります。</td></tr><tr><td>販売を再開したとき</td><td>販売を再開しました。</td></tr><tr><td>同じ名前で再開できない</td><td>同じ名前の商品がもう販売中のため、再開できません。名前を変えてから再開してください。</td></tr><tr><td>入力したまま ‹ もどる</td><td>確認の小窓を出す（保存せずにもどるか、入力を続けるか）</td></tr><tr><td>必須が空</td><td>入っていない項目があります。赤い枠のところを入れてください。</td></tr><tr><td>販売をやめる前</td><td>「○○」の販売をやめますか？ 在庫が○個残っています。（在庫が0のときは後ろの文は出さない）データは消しません。あとで販売を再開できます。</td></tr></tbody></table></div>
+<h2>10. 使うデータ</h2><div class="box"><table><thead><tr><th>データ</th><th>読む／書く</th><th>内容</th></tr></thead><tbody><tr><td>商品（products）</td><td>読む・書く</td><td>商品名、価格、賞味期限の日数、アレルゲン、原材料、内容量、保存方法、写真、ネット出品の対象、販売中かどうか、並び順</td></tr><tr><td>写真（ファイル保存先）</td><td>書く</td><td>縮めた写真</td></tr></tbody></table></div><p>データの全体は <a href="index.html#data">画面設計書の一覧の「データの一覧」</a> を参照。</p>
+<h2>11. 権限</h2><ul><li>店長だけが使える。</li></ul>
+<h2>12. STEP2 での拡張（今は作らない）</h2><ul class="s2"><li>ネットショップに出品する商品は、ここで登録した内容（原材料・アレルゲン・賞味期限など）をそのまま使う。</li></ul>
+<h2>13. 未決事項・補足</h2><div class="note"><ul><li>「販売を再開する」は、まちがえてやめた商品を戻せるように足した（紙芝居にはない）。</li></ul></div>
+<nav class="pager" aria-label="前後の画面"><a href="SCR-09_users.html">← SCR-09 利用者の管理</a><a href="SCR-11_settings.html">SCR-11 お店の設定 →</a></nav>
+</main>
+</body>
+</html>

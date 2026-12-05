@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-11 お店の設定 画面設計書</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">SCR-11・画面設計書</span>お店の設定</h1>
+<div class="meta"><div><b>画面ID</b>SCR-11</div><div><b>紙芝居の番号</b>—（紙芝居なし）</div><div><b>使う人</b>店長</div><div><b>対象</b>STEP1</div><div><b>更新日</b>2026-12-05</div></div>
+<h2>1. 目的</h2><p>定休日と、在庫が少ないとお知らせする数を、店長が画面から変えられるようにする。</p>
+<h2>2. 使うタイミング</h2><p>定休日を変えるとき、お知らせの数を変えたいとき（めったに使わない）。</p>
+<h2>3. 関連する要件</h2><ul><li>CLAUDE.md 4-3 B 在庫が少なくなったら知らせる（設定で変えられる）</li><li>CLAUDE.md 4-3 G お店の設定（定休日は設定で変えられる）</li></ul>
+<h2>4. 画面のレイアウト（上から順）</h2><div class="box"><table><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody><tr><td>ヘッダー</td><td>‹ もどる、見出し「お店の設定」、補足「店長だけが使える画面です」</td></tr><tr><td>定休日</td><td>日〜土の7つのボタン（複数選べる）、今の定休日の説明、使い道の説明</td></tr><tr><td>在庫のお知らせ</td><td>「○ 個以下になったら、ホームでお知らせする」の数の入力</td></tr><tr><td>ボタン</td><td>設定を保存する</td></tr><tr><td>タブバー</td><td>共通（どれも選択しない）</td></tr></tbody></table></div>
+<h2>5. 表示項目</h2><div class="box"><table><thead><tr><th>項目</th><th>内容・データのもと</th><th>備考</th></tr></thead><tbody><tr><td>今の定休日</td><td>選んだ曜日</td><td>「毎週 水曜日 がお休み」。1つも選ばないときは「定休日なし（毎日営業）」</td></tr></tbody></table></div>
+<h2>6. 入力項目</h2><div class="box"><table><thead><tr><th>項目</th><th>種類</th><th>必須</th><th>初期値</th><th>入力チェック</th><th>エラー時の文言</th></tr></thead><tbody><tr><td>定休日</td><td>曜日のボタン（複数）</td><td>任意</td><td>水曜</td><td>6曜日まで（7曜日すべては不可）</td><td>定休日は6日までにしてください（営業する日が1日もなくなります）</td></tr><tr><td>お知らせする在庫数</td><td>数字</td><td>必須</td><td>5</td><td>0〜99 の整数</td><td>お知らせする在庫数を 0〜99 の数字で入れてください</td></tr></tbody></table></div>
+<h2>7. 操作と画面遷移</h2><div class="box"><table><thead><tr><th>操作</th><th>動作</th><th>遷移先</th></tr></thead><tbody><tr><td>曜日のボタン</td><td>押すたびに定休日にする／やめる</td><td>—</td></tr><tr><td>設定を保存する</td><td>入力をチェックして保存する</td><td>—（同じ画面にお知らせ）</td></tr><tr><td>‹ もどる</td><td>ホームに戻る（保存はしない）</td><td><a href="SCR-01_home.html">SCR-01</a> ホーム</td></tr></tbody></table></div>
+<h2>8. 処理・業務ルール</h2><ol><li>定休日は「前の営業日」（朝の製造数の初期値、ホームの昨日の売上、売上の「日」）と、注文の受け取り日の選択に使う。保存したら、次に開いた画面からすぐに使う。</li><li>定休日を変えても、すでにある記録や注文は変えない。新しい定休日に受け取りの注文（受付・準備完了）があるときは、保存したあとに知らせる。</li><li>お知らせする在庫数は全商品で共通。0 にすると、在庫が0の商品だけ知らせる。</li></ol>
+<h2>9. メッセージ</h2><div class="box"><table><thead><tr><th>場面</th><th>表示する文言・動き</th></tr></thead><tbody><tr><td>保存したとき</td><td>設定を保存しました。</td></tr><tr><td>定休日に注文があるとき</td><td>定休日に受け取りの注文が ○件あります（12月7日（月） など）。注文一覧で受け取り日を確かめてください。</td></tr><tr><td>7曜日すべてを選んだ</td><td>定休日は6日までにしてください（営業する日が1日もなくなります）。保存ボタンは押せない</td></tr></tbody></table></div>
+<h2>10. 使うデータ</h2><div class="box"><table><thead><tr><th>データ</th><th>読む／書く</th><th>内容</th></tr></thead><tbody><tr><td>設定（settings）</td><td>読む・書く</td><td>定休日（closed_weekdays）、お知らせする在庫数（low_stock_threshold）</td></tr><tr><td>注文（orders）</td><td>読む</td><td>今日以降の受け取り日と状態（定休日に重なる注文を知らせるため）</td></tr></tbody></table></div><p>データの全体は <a href="index.html#data">画面設計書の一覧の「データの一覧」</a> を参照。</p>
+<h2>11. 権限</h2><ul><li>店長だけが使える。スタッフが URL を開いたときは「この画面は店長だけが使えます」と表示してホームへ戻す。</li></ul>
+<h2>12. STEP2 での拡張（今は作らない）</h2><ul class="s2"><li>ネットショップの発送をしない曜日を足す場合は、ここに項目を増やす。</li></ul>
+<h2>13. 未決事項・補足</h2><div class="note"><ul><li>画面設計書の作成のときに抜けていた画面。CLAUDE.md 4-3 B・G の「設定で変えられる」に合わせて追加した（紙芝居はない）。</li></ul></div>
+<nav class="pager" aria-label="前後の画面"><a href="SCR-10_product-form.html">← SCR-10 商品の登録</a><span></span></nav>
+</main>
+</body>
+</html>

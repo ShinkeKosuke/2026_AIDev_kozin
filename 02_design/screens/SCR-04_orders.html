@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-04 注文一覧 画面設計書</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">SCR-04・画面設計書</span>注文一覧</h1>
+<div class="meta"><div><b>画面ID</b>SCR-04</div><div><b>紙芝居の番号</b>④</div><div><b>使う人</b>店長・スタッフ</div><div><b>対象</b>STEP1</div><div><b>更新日</b>2026-12-05</div></div>
+<h2>1. 目的</h2><p>今日お渡しする注文と、明日以降の注文を1画面で見せ、状態をボタン1つで進める。明日作る数に足す取り置き分も見せる。</p>
+<h2>2. 使うタイミング</h2><p>お渡しの前後、電話を受けたとき。</p>
+<h2>3. 関連する要件</h2><ul><li>CLAUDE.md 4-3 C 注文管理（1画面の簡単な一覧、絞り込みや検索は作らない）</li></ul>
+<h2>4. 画面のレイアウト（上から順）</h2><div class="box"><table><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody><tr><td>ヘッダー</td><td>見出し「注文」、補足「電話注文・取り置き」</td></tr><tr><td>受け取りがまだの注文</td><td>受け取り日を過ぎても受け渡していない注文（あるときだけ、いちばん上）</td></tr><tr><td>今日お渡し</td><td>注文カード（お名前・時間・状態・商品と数・窓口・状態を進めるボタン）</td></tr><tr><td>明日以降</td><td>注文カード（お名前・受け取り日・状態・商品と数・窓口）</td></tr><tr><td>明日作る数に足す分</td><td>明日受け取りの商品ごとの合計</td></tr><tr><td>ボタン</td><td>＋ 電話注文を登録する</td></tr><tr><td>タブバー</td><td>共通（注文を選択中）</td></tr></tbody></table></div>
+<h2>5. 表示項目</h2><div class="box"><table><thead><tr><th>項目</th><th>内容・データのもと</th><th>備考</th></tr></thead><tbody><tr><td>お名前</td><td>注文のお名前 ＋「様」</td><td>—</td></tr><tr><td>受け取り時間／日</td><td>今日お渡しは時間、明日以降は日付と曜日</td><td>時間なしは「時間指定なし」</td></tr><tr><td>状態</td><td>受付（オレンジ）／準備完了（青）／受け渡し済み（灰色）</td><td>色だけで区別せず、文字でも出す</td></tr><tr><td>商品と数</td><td>「マドレーヌ 5・ココアクッキー 3」の形</td><td>—</td></tr><tr><td>窓口</td><td>電話</td><td>—</td></tr><tr><td>明日作る数に足す分</td><td>明日受け取りで「受付」「準備完了」の注文の商品ごとの合計</td><td>なければ欄を出さない</td></tr></tbody></table></div>
+<h2>6. 入力項目</h2><p>なし（入力欄はない）</p>
+<h2>7. 操作と画面遷移</h2><div class="box"><table><thead><tr><th>操作</th><th>動作</th><th>遷移先</th></tr></thead><tbody><tr><td>準備できた</td><td>状態を「受付」→「準備完了」にする</td><td>—</td></tr><tr><td>お渡し済みにする</td><td>状態を「準備完了」→「受け渡し済み」にする</td><td>—</td></tr><tr><td>元にもどす</td><td>直前の状態の変更を取り消す（変更後5秒だけ表示）</td><td>—</td></tr><tr><td>注文カードを押す</td><td>その注文の変更画面を開く</td><td><a href="SCR-03_order-form.html">SCR-03</a> 電話注文の登録（変更）</td></tr><tr><td>＋ 電話注文を登録する</td><td>注文の登録画面を新しく開く</td><td><a href="SCR-03_order-form.html">SCR-03</a> 電話注文の登録</td></tr><tr><td>タブバー</td><td>共通</td><td><a href="SCR-01_home.html">SCR-01</a> / 04 / 06 / 07</td></tr></tbody></table></div>
+<h2>8. 処理・業務ルール</h2><ol><li>並び順：今日お渡しは受け取り時間の早い順（時間なしは最後）、明日以降は受け取り日の早い順。</li><li>今日お渡しの受け渡し済みの注文は、カードの下の方に灰色で残す（その日のうちは見えるようにする）。</li><li>明日以降は、30日先までを表示する。取り消した注文は表示しない。</li><li>「明日作る数に足す分」は、翌朝の製造数の初期値に足される数と同じ計算にする（<a href="SCR-02_production.html">SCR-02</a>）。</li><li>絞り込みや検索は作らない。</li></ol>
+<h2>9. メッセージ</h2><div class="box"><table><thead><tr><th>場面</th><th>表示する文言・動き</th></tr></thead><tbody><tr><td>注文がない</td><td>「注文はまだありません」と表示する</td></tr><tr><td>状態を変えたとき</td><td>「お渡し済みにしました」と画面下に短く表示し、「元にもどす」を出す</td></tr></tbody></table></div>
+<h2>10. 使うデータ</h2><div class="box"><table><thead><tr><th>データ</th><th>読む／書く</th><th>内容</th></tr></thead><tbody><tr><td>注文（orders / order_items）</td><td>読む・書く</td><td>注文の一覧と状態</td></tr><tr><td>商品（products）</td><td>読む</td><td>商品名</td></tr></tbody></table></div><p>データの全体は <a href="index.html#data">画面設計書の一覧の「データの一覧」</a> を参照。</p>
+<h2>11. 権限</h2><ul><li>店長・スタッフとも同じ操作ができる。</li></ul>
+<h2>12. STEP2 での拡張（今は作らない）</h2><ul class="s2"><li>窓口「ネット」の注文も並べる。</li><li>状態に「発送準備」「発送済み」を足し、「今日発送する分」を表示する。</li></ul>
+<h2>13. 未決事項・補足</h2><p>なし</p>
+<nav class="pager" aria-label="前後の画面"><a href="SCR-03_order-form.html">← SCR-03 電話注文の登録</a><a href="SCR-05_closing.html">SCR-05 閉店後の残数入力 →</a></nav>
+</main>
+</body>
+</html>

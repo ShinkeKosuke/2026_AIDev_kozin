@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなまる商店 ネットショップ運営支援 要件定義</title>
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --card: #ffffff;
+    --text: #2f2a25;
+    --muted: #6f655b;
+    --accent: #c0703a;
+    --accent-soft: #f6e7da;
+    --line: #e8ded3;
+    --warn: #a4462f;
+    --warn-soft: #fbe9e4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 40px 24px 32px;
+  }
+  header .inner, main { max-width: 920px; margin: 0 auto; }
+  header p { margin: 0; opacity: .9; font-size: 14px; }
+  header h1 { margin: 6px 0 8px; font-size: 28px; line-height: 1.4; }
+  nav {
+    max-width: 920px; margin: 24px auto 0; padding: 0 24px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  nav a {
+    font-size: 13px; text-decoration: none; color: var(--accent);
+    background: var(--card); border: 1px solid var(--line);
+    padding: 4px 12px; border-radius: 999px;
+  }
+  nav a:hover { background: var(--accent-soft); }
+  main { padding: 8px 24px 64px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-top: 24px;
+  }
+  h2 {
+    margin: 0 0 16px; font-size: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 14px; flex-shrink: 0;
+  }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  ul, ol { padding-left: 1.4em; margin: 8px 0; }
+  li { margin: 4px 0; }
+  .callout {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 6px; margin: 12px 0;
+  }
+  .callout.warn { background: var(--warn-soft); border-color: var(--warn); }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    background: var(--accent); color: #fff;
+    padding: 1px 8px; border-radius: 4px; margin-right: 4px;
+  }
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .goal {
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  }
+  .goal strong { display: block; font-size: 22px; color: var(--accent); line-height: 1.3; }
+  .goal span { font-size: 14px; color: var(--muted); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+  .flow span { background: var(--accent-soft); border-radius: 6px; padding: 2px 10px; font-size: 14px; }
+  .flow i { color: var(--muted); font-style: normal; }
+  .mvp td:first-child { white-space: nowrap; font-weight: 600; }
+  .mvp tr.hl td { background: #fff7ef; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 22px; }
+    section { padding: 18px 16px; }
+    th { white-space: normal; }
+  }
+  @media print {
+    nav { display: none; }
+    body { background: #fff; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <p>株式会社はなまる商店 御中</p>
+    <h1>ネットショップ運営支援プロジェクト<br>要件定義書</h1>
+    <p>作成日：2026年12月5日</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#s1">概要</a>
+  <a href="#s2">基本方針</a>
+  <a href="#s3">課題</a>
+  <a href="#s4">成功の目安</a>
+  <a href="#s5">機能要件</a>
+  <a href="#s6">非機能要件</a>
+  <a href="#s7">開発スコープ</a>
+  <a href="#s8">技術方針</a>
+  <a href="#s9">法律・食品</a>
+  <a href="#s10">確認事項</a>
+</nav>
+
+<main>
+
+<section id="s1">
+  <h2><span class="num">1</span>プロジェクト概要</h2>
+  <table>
+    <tr><th>顧客</th><td>株式会社はなまる商店（地元の焼き菓子店）</td></tr>
+    <tr><th>規模</th><td>従業員5名、1店舗、商品15種類（クッキー・焼き菓子）</td></tr>
+    <tr><th>利用者</th><td>佐藤美咲さん（38歳、店長兼経営者、IT知識は少なめ）</td></tr>
+    <tr><th>目的</th><td>遠方のお客様にも商品を届けるため、ネット販売を始め、無理なく運営できるようにする</td></tr>
+    <tr><th>制約</th><td>費用をできるだけ抑える。IT専門知識がなくても運営を続けられること</td></tr>
+  </table>
+
+  <h3>現状</h3>
+  <table>
+    <tr><th>商品管理</th><td>Excel</td></tr>
+    <tr><th>在庫管理</th><td>手書きノート</td></tr>
+    <tr><th>注文受付</th><td>店頭・電話</td></tr>
+    <tr><th>顧客管理</th><td>なし</td></tr>
+    <tr><th>商品写真</th><td>スマートフォン</td></tr>
+    <tr><th>SNS</th><td>Instagram（商品情報を発信中）</td></tr>
+    <tr><th>ECサイト</th><td>なし</td></tr>
+  </table>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>基本方針</h2>
+  <div class="callout">
+    <strong>ネットショップ本体はゼロから作りません。</strong><br>
+    BASE / STORES など、無料で始められる既存サービスを使います。決済・カート・セキュリティを自作すると、費用と危険が大きすぎるためです。
+  </div>
+  <ul>
+    <li><strong>このプロジェクトで作るのは「運営を楽にする周辺ツール」です。</strong>在庫・注文の一元管理や、AIによる文章作成の支援が中心です。</li>
+    <li><strong>本当の課題は、ショップを作った後の運営負担です。</strong>窓口が「店頭・電話・ネット」の3つになり、在庫のずれ（売り越し）や注文の見落としが起きることを防ぐのが一番の狙いです。</li>
+  </ul>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>課題の整理</h2>
+  <h3>佐藤さんが口にしている困りごと</h3>
+  <ol>
+    <li>ネットショップの作り方が分からない</li>
+    <li>注文・在庫の管理方法が分からない</li>
+    <li>商品写真や紹介文の準備が大変</li>
+    <li>お金をかけたくない</li>
+  </ol>
+
+  <h3>現状から予想される、まだ気づいていない困りごと</h3>
+  <table>
+    <tr><th>現状</th><th>ネット販売開始後に起きる問題</th></tr>
+    <tr><td>在庫が手書きノート</td><td>店頭とネットで在庫がずれ、売り越しが起きる</td></tr>
+    <tr><td>注文受付が店頭・電話のみ</td><td>窓口が増え、注文の見落としや発送忘れが起きる</td></tr>
+    <tr><td>商品情報がExcel</td><td>ネットショップと二重管理になる</td></tr>
+    <tr><td>顧客管理なし</td><td>リピーター向けの施策が打てない</td></tr>
+    <tr><td>5名で製造・接客・発送</td><td>発送作業の負担で店が回らなくなる</td></tr>
+    <tr><td>食品を扱う</td><td>アレルゲン表示・賞味期限・配送品質（割れ、温度）の対応が必要</td></tr>
+  </table>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>成功の目安</h2>
+  <div class="goals">
+    <div class="goal"><strong>10分以内</strong><span>佐藤さんが1人で商品1つを登録できる</span></div>
+    <div class="goal"><strong>売り越しゼロ</strong><span>店頭・電話・ネットの在庫が1か所で分かる</span></div>
+    <div class="goal"><strong>1日15分</strong><span>注文確認と発送準備にかかる時間</span></div>
+    <div class="goal"><strong>月数千円以内</strong><span>初期費用はほぼ0円</span></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>機能要件</h2>
+
+  <h3>A. 商品登録</h3>
+  <ul>
+    <li>商品名・価格・説明文・写真・アレルゲン・原材料・賞味期限・内容量・保存方法を管理できる</li>
+    <li>既存のExcel（15商品）からデータを取り込める</li>
+    <li><span class="tag">AI</span>写真と簡単なメモから、商品紹介文の下書きを作る</li>
+  </ul>
+
+  <h3>B. 注文管理</h3>
+  <ul>
+    <li>店頭・電話・ネットの注文を<strong>1つの画面に集約</strong>する（電話注文は手入力）</li>
+    <li>注文の状態を管理する
+      <div class="flow"><span>受付</span><i>→</i><span>製造</span><i>→</i><span>発送準備</span><i>→</i><span>発送済み</span></div>
+    </li>
+    <li>「今日発送する分」「明日作る分」の一覧を表示する</li>
+  </ul>
+
+  <h3>C. 在庫管理</h3>
+  <ul>
+    <li>商品ごとの在庫数を、スマホからワンタップで増減できる（手書きノートの代わり）</li>
+    <li>在庫が少なくなったら知らせる</li>
+    <li>注文状況から「明日作る数」を提案する</li>
+  </ul>
+
+  <h3>D. お客様対応</h3>
+  <ul>
+    <li>よくある質問（送料・日持ち・アレルギー・ギフト包装など）を管理する</li>
+    <li><span class="tag">AI</span>問い合わせへの返信文の下書きを作る（送信は必ず人が確認してから）</li>
+    <li>購入者の簡単な顧客台帳を持つ</li>
+  </ul>
+
+  <h3>E. 集客・Instagram連携</h3>
+  <ul>
+    <li><span class="tag">AI</span>商品情報から、Instagram投稿文とハッシュタグの案を作る</li>
+    <li>Instagramのプロフィールからネットショップへ誘導する（Instagramショッピング機能との連携は将来検討）</li>
+  </ul>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>非機能要件</h2>
+  <table>
+    <tr><th>使いやすさ</th><td>スマホだけで操作が完結する。専門用語を使わない。ボタンや文字は大きく。画面の文言はすべて日本語</td></tr>
+    <tr><th>費用</th><td>無料、または安いサービス・ホスティングを選ぶ</td></tr>
+    <tr><th>安全性</th><td>カード情報は扱わない（決済は既存のECサービスに任せる）。顧客の個人情報は必要な分だけ保存する</td></tr>
+    <tr><th>続けやすさ</th><td>エンジニアがいなくても運用を続けられる構成・手順にする</td></tr>
+    <tr><th>AIの扱い</th><td>AIは「下書き係」。出力は必ず人が確認してから使う</td></tr>
+  </table>
+  <div class="callout warn">
+    <strong>アレルゲン・原材料・賞味期限など、安全に関わる情報はAIに作らせません。</strong>登録データをそのまま使います。
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span>開発スコープ</h2>
+  <table class="mvp">
+    <tr><th>区分</th><th>内容</th></tr>
+    <tr><td>既存サービスを使う</td><td>ネットショップ本体、決済、配送伝票の発行</td></tr>
+    <tr class="hl"><td>MVP（今回作る）</td><td>
+      ① 在庫・注文の一元管理画面（スマホ対応Webアプリ）<br>
+      ② AIによる商品紹介文・Instagram投稿文の作成<br>
+      ③ AIによる問い合わせ返信文の下書き作成
+    </td></tr>
+    <tr><td>将来の拡張</td><td>ECサービスとのAPI連携（注文・在庫の自動同期）、リピーター向けの案内、売上分析</td></tr>
+  </table>
+</section>
+
+<section id="s8">
+  <h2><span class="num">8</span>技術方針（案）</h2>
+  <ul>
+    <li>スマホのブラウザで動くWebアプリとして作る（アプリのインストールは不要）</li>
+    <li>構成は小さく保つ。データ量が少ない（15商品、1店舗）ため、重いデータベースやサーバー構成は避ける</li>
+    <li>AI機能には Claude API を使う（モデルは設定ファイルで切り替えられるようにする）</li>
+    <li>APIキーなどの秘密情報は <code>.env</code> で管理し、リポジトリにコミットしない</li>
+    <li>具体的なフレームワーク・ホスティング先は、実装開始時に決める</li>
+  </ul>
+</section>
+
+<section id="s9">
+  <h2><span class="num">9</span>法律・食品販売で必要なこと（ショップ公開前に確認）</h2>
+  <ul>
+    <li>特定商取引法に基づく表記（事業者名、住所、連絡先、返品の条件など）</li>
+    <li>食品表示（原材料、アレルゲン、賞味期限、保存方法、製造者）</li>
+    <li>配送方法（常温かクール便か、割れを防ぐ梱包、配送できる地域）</li>
+    <li>菓子製造業の許可がネット販売にも対応しているか</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>佐藤さんへの確認事項</h2>
+  <ol>
+    <li>ネット注文は1日に何件くらいを想定するか（発送を回せる量か）</li>
+    <li>15商品すべてを出品するか、日持ちする商品に絞るか</li>
+    <li>配送は常温か。送料は誰が負担するか</li>
+    <li>ギフト需要（のし、包装）があるか</li>
+    <li>電話注文は今後も受け付けるか</li>
+    <li>運用するのは佐藤さんだけか、スタッフも使うか</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>はなまる商店 ネットショップ運営支援プロジェクト 要件定義書</footer>
+
+</body>
+</html>

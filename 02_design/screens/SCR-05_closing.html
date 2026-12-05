@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-05 閉店後の残数入力 画面設計書</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">SCR-05・画面設計書</span>閉店後の残数入力</h1>
+<div class="meta"><div><b>画面ID</b>SCR-05</div><div><b>紙芝居の番号</b>⑤</div><div><b>使う人</b>店長・スタッフ</div><div><b>対象</b>STEP1</div><div><b>更新日</b>2026-12-05</div></div>
+<h2>1. 目的</h2><p>閉店後に、商品ごとに残った数を入れるだけで、売れた数と売上金額を計算する。残りは賞味期限で「明日も販売」と「廃棄」に自動で分ける。</p>
+<h2>2. 使うタイミング</h2><p>閉店後（目安 5分）。</p>
+<h2>3. 関連する要件</h2><ul><li>CLAUDE.md 4-3 D 売上管理</li><li>CLAUDE.md 4-4 店頭売上の入力方法・前日の残りの扱い</li></ul>
+<h2>4. 画面のレイアウト（上から順）</h2><div class="box"><table><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody><tr><td>ヘッダー</td><td>‹ もどる、見出し「残った数を入力」、日付と「閉店後」</td></tr><tr><td>説明</td><td>「残った数を入れるだけ。売上と、残りを『明日も販売』か『廃棄』かは自動で分けます。」</td></tr><tr><td>商品の一覧</td><td>商品名、並べた数 → 売れた数、明日も販売／廃棄のラベル、残りの入力欄</td></tr><tr><td>合計</td><td>今日の売上（見込み）、明日に回す数・廃棄数</td></tr><tr><td>リンク</td><td>試食・割れなどで減った数を入れる（なくてもOK）</td></tr><tr><td>ボタン</td><td>今日の記録を確定する</td></tr><tr><td>タブバー</td><td>共通（ホームを選択中）</td></tr></tbody></table></div>
+<h2>5. 表示項目</h2><div class="box"><table><thead><tr><th>項目</th><th>内容・データのもと</th><th>備考</th></tr></thead><tbody><tr><td>並べた数</td><td>前日の残り（明日も販売にした分）＋ 今日の製造数</td><td>—</td></tr><tr><td>売れた数</td><td>並べた数 − 残り − 試食・割れなど</td><td>入力に合わせてすぐ計算し直す</td></tr><tr><td>明日も販売</td><td>残りのうち、期限内のロットの数と期限日</td><td>青のラベル「明日も販売 2個（期限 12/8）」</td></tr><tr><td>廃棄</td><td>残りのうち、期限切れのロットの数と期限日</td><td>オレンジのラベル「廃棄 2個（期限 12/4 切れ）」</td></tr><tr><td>今日の売上（見込み）</td><td>売れた数 × 価格 の合計</td><td>確定前は「見込み」</td></tr><tr><td>明日に回す数・廃棄数</td><td>全商品の合計</td><td>—</td></tr></tbody></table></div>
+<h2>6. 入力項目</h2><div class="box"><table><thead><tr><th>項目</th><th>種類</th><th>必須</th><th>初期値</th><th>入力チェック</th><th>エラー時の文言</th></tr></thead><tbody><tr><td>残り（商品ごと）</td><td>数字</td><td>必須</td><td>空（全部入れるまで確定できない）</td><td>0〜並べた数 の整数</td><td>並べた数（○個）より多くは入れられません</td></tr><tr><td>試食・割れなど（商品ごと）</td><td>数字（別画面の小窓）</td><td>任意</td><td>0</td><td>0〜（並べた数 − 残り）の整数</td><td>残りと合わせて並べた数をこえています</td></tr></tbody></table></div>
+<h2>7. 操作と画面遷移</h2><div class="box"><table><thead><tr><th>操作</th><th>動作</th><th>遷移先</th></tr></thead><tbody><tr><td>試食・割れなどで減った数を入れる</td><td>小窓を開き、商品ごとに数を入れる</td><td>—（同じ画面の小窓）</td></tr><tr><td>今日の記録を確定する</td><td>記録を保存し、ロットの残りを更新する</td><td>店長：<a href="SCR-06_sales.html">SCR-06</a> 売上／スタッフ：<a href="SCR-01_home.html">SCR-01</a> ホーム</td></tr><tr><td>‹ もどる</td><td>入力中の数は端末に一時保存して戻る</td><td><a href="SCR-01_home.html">SCR-01</a> ホーム</td></tr></tbody></table></div>
+<h2>8. 処理・業務ルール</h2><ol><li>売れた数 ＝ 前日の残り ＋ 今日の製造数 − 閉店時の残り − 試食・割れなど（CLAUDE.md 4-3 D）。</li><li>期限切れで廃棄する数は「閉店時の残り」に含まれるため、売れた数には入らない。</li><li>残りのロットの決め方：古いロットから先に売れたとみなす。残りは新しいロットから順に割り当てる。</li><li>期限日 ＝ 製造日 ＋ 賞味期限の日数（例：12/5 製造・3日 → 期限 12/8）</li><li>残ったロットごとに判定する：入力日 ≦ 期限日 → 明日も販売（翌日の「前日の残り」になる）／入力日 ＞ 期限日 → 廃棄。期限の当日に入力した残りは「明日も販売」。</li><li>売上金額 ＝ 売れた数 × その日の価格。価格は記録に残す（あとで価格を変えても過去の売上は変わらない）。</li><li>受け取りがまだの取り置き品が店にあるときは、残りに含めて数える（説明文で案内する）。</li><li>確定すると、ロットの残り数を更新し、廃棄したロットは残り0にする。確定は1日1回。店長だけが確定を取り消してやり直せる。</li><li>今日の製造数が未確定のときは、製造数 0 として計算し、「今日の製造数がまだ確定していません」と知らせる。</li></ol>
+<h2>9. メッセージ</h2><div class="box"><table><thead><tr><th>場面</th><th>表示する文言・動き</th></tr></thead><tbody><tr><td>残りが空の商品がある</td><td>残りが入っていない商品があります（○件）。0のときは0を入れてください。</td></tr><tr><td>並べた数より多い</td><td>並べた数（○個）より多くは入れられません。</td></tr><tr><td>製造数が未確定</td><td>今日の製造数がまだ確定していません。製造数0として計算します。</td></tr><tr><td>確定したとき</td><td>今日の記録を確定しました。おつかれさまでした。</td></tr></tbody></table></div>
+<h2>10. 使うデータ</h2><div class="box"><table><thead><tr><th>データ</th><th>読む／書く</th><th>内容</th></tr></thead><tbody><tr><td>製造ロット（lots）</td><td>読む・書く</td><td>前日の残り・今日のロット、期限日、残り数</td></tr><tr><td>製造数（daily_production）</td><td>読む</td><td>今日の製造数</td></tr><tr><td>商品（products）</td><td>読む</td><td>価格、賞味期限の日数</td></tr><tr><td>閉店後の記録（daily_closing）</td><td>書く</td><td>並べた数、残り、明日に回す数、期限切れの廃棄数、試食・割れなど、売れた数、価格、売上金額、確定した人</td></tr></tbody></table></div><p>データの全体は <a href="index.html#data">画面設計書の一覧の「データの一覧」</a> を参照。</p>
+<h2>11. 権限</h2><ul><li>入力と確定は店長・スタッフとも同じ。</li><li>確定のやり直しは店長だけ。</li><li>確定後の行き先は、店長は売上画面、スタッフはホーム（スタッフは売上を見られないため）。</li></ul>
+<h2>12. STEP2 での拡張（今は作らない）</h2><ul class="s2"><li>ネットで売れた分は、ネット注文の発送済みで在庫を減らす。店頭の残数入力の計算とは分けて扱う。</li></ul>
+<h2>13. 未決事項・補足</h2><p>なし</p>
+<nav class="pager" aria-label="前後の画面"><a href="SCR-04_orders.html">← SCR-04 注文一覧</a><a href="SCR-06_sales.html">SCR-06 売上 →</a></nav>
+</main>
+</body>
+</html>

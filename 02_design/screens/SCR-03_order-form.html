@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-03 電話注文の登録 画面設計書</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">SCR-03・画面設計書</span>電話注文の登録</h1>
+<div class="meta"><div><b>画面ID</b>SCR-03</div><div><b>紙芝居の番号</b>③</div><div><b>使う人</b>店長・スタッフ</div><div><b>対象</b>STEP1</div><div><b>更新日</b>2026-12-05</div></div>
+<h2>1. 目的</h2><p>電話で受けた注文や取り置きを、電話を受けながら上から順に入れて登録する。登録済みの注文の変更・取り消しにも使う。</p>
+<h2>2. 使うタイミング</h2><p>電話を受けたとき（1日2〜3件、1件1分）。</p>
+<h2>3. 関連する要件</h2><ul><li>CLAUDE.md 4-3 C 注文管理（電話注文・取り置き）</li></ul>
+<h2>4. 画面のレイアウト（上から順）</h2><div class="box"><table><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody><tr><td>ヘッダー</td><td>‹ もどる、見出し「注文を登録する」（変更のときは「注文を変更する」）</td></tr><tr><td>お客様</td><td>お名前、電話番号</td></tr><tr><td>商品と数</td><td>商品ごとの行（−／数／＋）、＋ 商品を追加</td></tr><tr><td>受け取り</td><td>受け取り日（今日／明日／日を選ぶ）、受け取り時間（任意）</td></tr><tr><td>メモ</td><td>任意のメモ</td></tr><tr><td>合計</td><td>合計点数と合計金額</td></tr><tr><td>ボタン</td><td>登録する（変更のときは「変更を保存する」と「この注文を取り消す」）</td></tr><tr><td>タブバー</td><td>共通（注文を選択中）</td></tr></tbody></table></div>
+<h2>5. 表示項目</h2><div class="box"><table><thead><tr><th>項目</th><th>内容・データのもと</th><th>備考</th></tr></thead><tbody><tr><td>合計点数</td><td>商品の数の合計</td><td>—</td></tr><tr><td>合計金額</td><td>数 × 価格 の合計（税込）</td><td>例：¥2,040</td></tr></tbody></table></div>
+<h2>6. 入力項目</h2><div class="box"><table><thead><tr><th>項目</th><th>種類</th><th>必須</th><th>初期値</th><th>入力チェック</th><th>エラー時の文言</th></tr></thead><tbody><tr><td>お名前</td><td>文字</td><td>必須</td><td>空</td><td>1〜20文字</td><td>お名前を入れてください</td></tr><tr><td>電話番号</td><td>電話番号</td><td>必須</td><td>空</td><td>数字とハイフン、数字が10〜11けた</td><td>電話番号を正しく入れてください</td></tr><tr><td>商品</td><td>販売中の商品から選ぶ</td><td>必須（1つ以上）</td><td>なし</td><td>同じ商品は1行にまとめる</td><td>商品を1つ以上えらんでください</td></tr><tr><td>数（商品ごと）</td><td>数字（−／＋）</td><td>必須</td><td>1</td><td>1〜99 の整数。0 にしたらその行を消す</td><td>1から99までの数を入れてください</td></tr><tr><td>受け取り日</td><td>今日／明日／日を選ぶ</td><td>必須</td><td>明日</td><td>今日〜30日後。定休日（水曜）は選べない</td><td>受け取り日をえらんでください</td></tr><tr><td>受け取り時間</td><td>時刻（30分きざみ）</td><td>任意</td><td>空</td><td>営業時間内（今は仮に 10:00〜18:00）</td><td>—</td></tr><tr><td>メモ</td><td>文字</td><td>任意</td><td>空</td><td>100文字まで</td><td>メモは100文字までにしてください</td></tr></tbody></table></div>
+<h2>7. 操作と画面遷移</h2><div class="box"><table><thead><tr><th>操作</th><th>動作</th><th>遷移先</th></tr></thead><tbody><tr><td>＋ 商品を追加</td><td>販売中の商品の一覧を開き、選んだ商品を1行足す</td><td>—</td></tr><tr><td>登録する</td><td>注文を状態「受付」・窓口「電話」で保存する</td><td><a href="SCR-04_orders.html">SCR-04</a> 注文一覧</td></tr><tr><td>変更を保存する</td><td>登録済みの注文を上書き保存する</td><td><a href="SCR-04_orders.html">SCR-04</a> 注文一覧</td></tr><tr><td>この注文を取り消す</td><td>確認のあと、状態を「取り消し」にする</td><td><a href="SCR-04_orders.html">SCR-04</a> 注文一覧</td></tr><tr><td>‹ もどる</td><td>保存せずに戻る（入力していたら確認する）</td><td><a href="SCR-04_orders.html">SCR-04</a> 注文一覧</td></tr></tbody></table></div>
+<h2>8. 処理・業務ルール</h2><ol><li>窓口は STEP1 では「電話」に固定する（データには窓口の欄を持つ。店頭／電話／ネット）。</li><li>注文の状態：受付 → 準備完了 → 受け渡し済み。ほかに「取り消し」。</li><li>受け取り日が今日の注文で、今の在庫より多いときは、登録はできるが「在庫が足りないかもしれません」と知らせる。</li><li>登録した時点の価格を注文の明細に残す（あとで価格を変えても注文の金額は変わらない）。</li><li>変更・取り消しができるのは、状態が「受付」か「準備完了」の注文だけ。</li></ol>
+<h2>9. メッセージ</h2><div class="box"><table><thead><tr><th>場面</th><th>表示する文言・動き</th></tr></thead><tbody><tr><td>登録したとき</td><td>注文を登録しました。</td></tr><tr><td>在庫が足りないかもしれない</td><td>今日の在庫より多い数です。登録はできます。</td></tr><tr><td>取り消す前の確認</td><td>この注文を取り消しますか？（取り消す／やめる）</td></tr><tr><td>入力したまま戻ろうとした</td><td>入れた内容が消えますが、もどりますか？</td></tr></tbody></table></div>
+<h2>10. 使うデータ</h2><div class="box"><table><thead><tr><th>データ</th><th>読む／書く</th><th>内容</th></tr></thead><tbody><tr><td>商品（products）</td><td>読む</td><td>販売中の商品、価格</td></tr><tr><td>注文（orders）</td><td>書く</td><td>窓口、お名前、電話番号、受け取り日・時間、状態、メモ、合計金額、登録した人</td></tr><tr><td>注文の明細（order_items）</td><td>書く</td><td>商品、数、登録時の価格</td></tr></tbody></table></div><p>データの全体は <a href="index.html#data">画面設計書の一覧の「データの一覧」</a> を参照。</p>
+<h2>11. 権限</h2><ul><li>店長・スタッフとも同じ操作ができる。</li></ul>
+<h2>12. STEP2 での拡張（今は作らない）</h2><ul class="s2"><li>ネット注文の手入力にも使えるよう、窓口を選べるようにする。</li></ul>
+<h2>13. 未決事項・補足</h2><div class="note"><ul><li>営業時間は仮に 10:00〜18:00 としている（CLAUDE.md 8章 確認事項3）。わかったら lib/rules/orders.ts の BUSINESS_HOURS を直す。</li></ul></div>
+<nav class="pager" aria-label="前後の画面"><a href="SCR-02_production.html">← SCR-02 今日の製造数</a><a href="SCR-04_orders.html">SCR-04 注文一覧 →</a></nav>
+</main>
+</body>
+</html>

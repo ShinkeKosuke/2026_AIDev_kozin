@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-07 商品と在庫 画面設計書</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">SCR-07・画面設計書</span>商品と在庫</h1>
+<div class="meta"><div><b>画面ID</b>SCR-07</div><div><b>紙芝居の番号</b>⑦</div><div><b>使う人</b>店長（スタッフは見るだけ）</div><div><b>対象</b>STEP1</div><div><b>更新日</b>2026-12-05</div></div>
+<h2>1. 目的</h2><p>全商品の今の在庫と基本情報を見せる。在庫が実物と合わないときに −／＋ で直せる。商品の登録・Instagram の下書きへの入口。</p>
+<h2>2. 使うタイミング</h2><p>在庫を確認したいとき、商品を追加・変更するとき。</p>
+<h2>3. 関連する要件</h2><ul><li>CLAUDE.md 4-3 A 商品データ</li><li>CLAUDE.md 4-3 B スマホから在庫数をワンタップで修正</li></ul>
+<h2>4. 画面のレイアウト（上から順）</h2><div class="box"><table><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody><tr><td>ヘッダー</td><td>見出し「商品と在庫」、補足「全15商品・右の数字が今の在庫（−／＋ で直せます）」</td></tr><tr><td>ボタン</td><td>＋ 商品を追加、Excel から取り込む（店長だけ）</td></tr><tr><td>商品の一覧</td><td>写真、商品名、価格・賞味期限・ネット出品候補のラベル、−／在庫数／＋</td></tr><tr><td>案内</td><td>商品を押すと、内容の変更や Instagram 投稿文の下書きができること（店長だけ）</td></tr><tr><td>タブバー</td><td>共通（商品を選択中）</td></tr></tbody></table></div>
+<h2>5. 表示項目</h2><div class="box"><table><thead><tr><th>項目</th><th>内容・データのもと</th><th>備考</th></tr></thead><tbody><tr><td>商品名</td><td>商品の名前</td><td>販売をやめた商品は一覧の最後に灰色で、「販売をやめた商品」のラベルを付けて表示</td></tr><tr><td>写真</td><td>登録した写真を小さく表示</td><td>写真がないときは空の枠</td></tr><tr><td>価格</td><td>税込価格</td><td>例：¥180</td></tr><tr><td>賞味期限</td><td>「賞味期限 製造から○日」</td><td>—</td></tr><tr><td>ネット出品候補</td><td>ネット出品の対象がオンの商品にラベル</td><td>STEP2 で使う</td></tr><tr><td>在庫数</td><td>製造ロットの残り数の合計</td><td>お知らせする数以下はオレンジ色</td></tr></tbody></table></div>
+<h2>6. 入力項目</h2><div class="box"><table><thead><tr><th>項目</th><th>種類</th><th>必須</th><th>初期値</th><th>入力チェック</th><th>エラー時の文言</th></tr></thead><tbody><tr><td>在庫数（商品ごと）</td><td>−／＋</td><td>—</td><td>今の在庫</td><td>0 より下にはしない</td><td>—</td></tr></tbody></table></div>
+<h2>7. 操作と画面遷移</h2><div class="box"><table><thead><tr><th>操作</th><th>動作</th><th>遷移先</th></tr></thead><tbody><tr><td>− ／ ＋</td><td>在庫を1つ減らす／増やす。押すたびに保存し、在庫修正の記録を残す</td><td>—</td></tr><tr><td>元にもどす</td><td>直してから5秒のあいだ出る。押すと、直したのと同じロットに戻す</td><td>—</td></tr><tr><td>＋ 商品を追加</td><td>商品の登録画面を新しく開く</td><td><a href="SCR-10_product-form.html">SCR-10</a> 商品の登録</td></tr><tr><td>商品を押す</td><td>その商品の編集画面を開く。Instagram 投稿文の下書きは、編集画面の右上「投稿文をつくる ›」から開く</td><td><a href="SCR-10_product-form.html">SCR-10</a> 商品の登録（編集）</td></tr><tr><td>Excel から取り込む</td><td>Excel ファイルを選び、取り込む内容を確認してから登録する</td><td>—（同じ画面の小窓）</td></tr><tr><td>ひな形（今の商品入り）をダウンロード</td><td>今の商品が入った Excel（.xlsx）をダウンロードする。これを直して取り込める</td><td>—（ファイルを保存）</td></tr><tr><td>タブバー</td><td>共通</td><td><a href="SCR-01_home.html">SCR-01</a> / 04 / 06 / 07</td></tr></tbody></table></div>
+<h2>8. 処理・業務ルール</h2><ol><li>− は、在庫が残っているロットのうち、いちばん新しいものから1つ減らす。＋ は、今日のロットに1つ足す（今日のロットがなければ今日の日付で作る）。「元にもどす」は、直したのと同じロットに戻す。</li><li>在庫を直すたびに、在庫修正の記録（商品・増減・直した人・日時）を残す。</li><li>Excel の取り込みは導入時に一度使う想定。取り込む前に一覧で確認し、同じ商品名があれば上書きするか選ぶ。</li><li>Excel は1行目の見出しの言葉で列を探す（列の順番はちがっていてもよい）。見出しの例：商品名（品名）、価格（値段・売価）、賞味期限（日持ち）、アレルゲン（アレルギー）、原材料、内容量（入数）、保存方法、ネット出品（通販）。必要な見出しがないときは取り込まない。</li><li>数字は全角や「円」「日」「,」が付いていても読む。アレルゲンの欄は、8品目の名前を読み取り、それ以外の言葉は「ほか」に入れる。ネット出品は「○」「はい」などで対象にする。</li><li>入力チェックは商品の登録（<a href="SCR-10_product-form.html">SCR-10</a>）と同じ。空の行はとばす。同じ商品名の行が2つ以上あるときは、その行を取り込まない。</li><li>ファイルは .xlsx・5MB まで、一度に200行まで。登録する直前にもう一度チェックする（確認のあとで内容が変えられていたら取り込まない）。</li></ol>
+<h2>9. メッセージ</h2><div class="box"><table><thead><tr><th>場面</th><th>表示する文言・動き</th></tr></thead><tbody><tr><td>在庫を直したとき</td><td>「在庫を直しました」と画面下に短く表示し、「元にもどす」を出す</td></tr><tr><td>元にもどしたとき</td><td>元にもどしました</td></tr><tr><td>在庫が0で − を押した</td><td>− は押せない（在庫が0のため、これ以上減らせません。）</td></tr><tr><td>取り込みに失敗した</td><td>読み込めない行がありました（○行目）。内容を確認してください。（その下に「4行目：価格を数字で入れてください」のように行ごとの理由を出す）</td></tr><tr><td>見出しが見つからない</td><td>1行目に見出し「○○」が見つかりませんでした。ひな形を使ってください。</td></tr><tr><td>200行をこえた</td><td>一度に取り込めるのは200行までです。</td></tr><tr><td>取り込んだとき</td><td>Excel から取り込みました（新しく ○件・上書き ○件）。</td></tr></tbody></table></div>
+<h2>10. 使うデータ</h2><div class="box"><table><thead><tr><th>データ</th><th>読む／書く</th><th>内容</th></tr></thead><tbody><tr><td>商品（products）</td><td>読む・書く</td><td>商品の一覧。Excel の取り込みで登録・上書き</td></tr><tr><td>製造ロット（lots）</td><td>読む・書く</td><td>在庫数、在庫の修正</td></tr><tr><td>在庫修正の記録（stock_adjustments）</td><td>書く</td><td>商品、増減、直した人、日時</td></tr></tbody></table></div><p>データの全体は <a href="index.html#data">画面設計書の一覧の「データの一覧」</a> を参照。</p>
+<h2>11. 権限</h2><ul><li>スタッフは一覧を見るだけ。−／＋、商品の追加・編集、Excel の取り込み、Instagram の下書きは店長だけ（スタッフには表示しない）。</li></ul>
+<h2>12. STEP2 での拡張（今は作らない）</h2><ul class="s2"><li>ネットショップに出品する商品の書き出し（CSV）を足す。</li></ul>
+<h2>13. 未決事項・補足</h2><div class="note"><ul><li>Excel の列は仮に決めている（CLAUDE.md 8章 確認事項2）。今の Excel を見せてもらったら、見出しの言葉の対応（lib/excel.ts の TEMPLATE_COLUMNS）を足す。</li><li>「ひな形のダウンロード」は、取り込む形がわからず困らないように足した（紙芝居にはない）。</li></ul></div>
+<nav class="pager" aria-label="前後の画面"><a href="SCR-06_sales.html">← SCR-06 売上</a><a href="SCR-08_instagram.html">SCR-08 Instagram 投稿文の下書き →</a></nav>
+</main>
+</body>
+</html>

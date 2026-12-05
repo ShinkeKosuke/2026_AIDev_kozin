@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-06 売上 画面設計書</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">SCR-06・画面設計書</span>売上</h1>
+<div class="meta"><div><b>画面ID</b>SCR-06</div><div><b>紙芝居の番号</b>⑥</div><div><b>使う人</b>店長</div><div><b>対象</b>STEP1</div><div><b>更新日</b>2026-12-05</div></div>
+<h2>1. 目的</h2><p>閉店後の入力から自動で集計した売上を、日別・週別・月別と商品別に見せる。曜日ごとの売れ方を製造数の参考にする。</p>
+<h2>2. 使うタイミング</h2><p>閉店後の確定のあと、または好きなとき。</p>
+<h2>3. 関連する要件</h2><ul><li>CLAUDE.md 4-3 D 日別・週別・月別、商品別の集計、曜日ごとの売れ方</li></ul>
+<h2>4. 画面のレイアウト（上から順）</h2><div class="box"><table><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody><tr><td>ヘッダー</td><td>見出し「売上」、補足「閉店後の入力から自動で集計」</td></tr><tr><td>期間の切り替え</td><td>日／週／月</td></tr><tr><td>合計</td><td>期間と売上合計</td></tr><tr><td>グラフ</td><td>曜日ごとの売上（週のとき）／日ごとの売上（月のとき）</td></tr><tr><td>よく売れた商品</td><td>上位3商品の売れた数と金額、「全15商品を見る ›」</td></tr><tr><td>タブバー</td><td>共通（売上を選択中）</td></tr></tbody></table></div>
+<h2>5. 表示項目</h2><div class="box"><table><thead><tr><th>項目</th><th>内容・データのもと</th><th>備考</th></tr></thead><tbody><tr><td>期間</td><td>日：今日（未確定なら前の営業日）／週：直近7日間／月：今月1日〜今日</td><td>例：直近7日間（11/29〜12/5）</td></tr><tr><td>売上合計</td><td>期間内の閉店後の記録の売上金額の合計</td><td>—</td></tr><tr><td>曜日ごとの売上</td><td>直近7日間の日ごとの売上を棒で表示。定休日は「定休」</td><td>今日の棒だけ濃い色。数値も棒の上に短く出す（例：5.5万）。月のときは日付を5日ごとと今日にだけ出す</td></tr><tr><td>よく売れた商品</td><td>期間内の売れた数の多い順に3商品（売れた数・金額）</td><td>「全15商品を見る」で全商品を表示</td></tr><tr><td>数字で見る</td><td>グラフの日ごとの売上を表にしたもの（開いて見る）</td><td>色や棒の長さが見分けにくい人のため</td></tr><tr><td>廃棄した数</td><td>期間内の期限切れの廃棄数と試食・割れなどの合計</td><td>全商品の一覧の下に表示</td></tr></tbody></table></div>
+<h2>6. 入力項目</h2><div class="box"><table><thead><tr><th>項目</th><th>種類</th><th>必須</th><th>初期値</th><th>入力チェック</th><th>エラー時の文言</th></tr></thead><tbody><tr><td>期間</td><td>切り替えボタン（日／週／月）</td><td>必須</td><td>週</td><td>—</td><td>—</td></tr></tbody></table></div>
+<h2>7. 操作と画面遷移</h2><div class="box"><table><thead><tr><th>操作</th><th>動作</th><th>遷移先</th></tr></thead><tbody><tr><td>日／週／月</td><td>期間を切り替えて集計し直す</td><td>—</td></tr><tr><td>数字で見る ›</td><td>グラフの数字を表で開く</td><td>—（同じ画面で広げる）</td></tr><tr><td>全15商品を見る ›</td><td>全商品の売れた数・金額・廃棄数の一覧を開く</td><td>—（同じ画面で広げる）</td></tr><tr><td>タブバー</td><td>共通</td><td><a href="SCR-01_home.html">SCR-01</a> / 04 / 06 / 07</td></tr></tbody></table></div>
+<h2>8. 処理・業務ルール</h2><ol><li>集計に使うのは、確定済みの閉店後の記録だけ。</li><li>金額は記録に残した価格で計算する（価格を変えても過去の金額は変わらない）。</li><li>前の期間との比較や、先週の同じ曜日との比較は今回は作らない（データが貯まってから検討）。</li><li>よく売れた商品の順番は、売れた数が多い順。同じときは売上金額が多い順。</li><li>「日」は、今日の記録が確定していれば今日、まだなら前の営業日（定休日をとばす）を表示する。</li></ol>
+<h2>9. メッセージ</h2><div class="box"><table><thead><tr><th>場面</th><th>表示する文言・動き</th></tr></thead><tbody><tr><td>記録がない期間</td><td>この期間の記録はまだありません。</td></tr></tbody></table></div>
+<h2>10. 使うデータ</h2><div class="box"><table><thead><tr><th>データ</th><th>読む／書く</th><th>内容</th></tr></thead><tbody><tr><td>閉店後の記録（daily_closing）</td><td>読む</td><td>日付、商品、売れた数、売上金額、廃棄数</td></tr><tr><td>商品（products）</td><td>読む</td><td>商品名</td></tr></tbody></table></div><p>データの全体は <a href="index.html#data">画面設計書の一覧の「データの一覧」</a> を参照。</p>
+<h2>11. 権限</h2><ul><li>店長だけが見られる。スタッフのタブバーには「売上」を出さない。</li></ul>
+<h2>12. STEP2 での拡張（今は作らない）</h2><ul class="s2"><li>窓口（店頭・電話・ネット）別の売上と、ネット注文の送料を引いた利益を表示する（CLAUDE.md 5-3）。</li></ul>
+<h2>13. 未決事項・補足</h2><p>なし</p>
+<nav class="pager" aria-label="前後の画面"><a href="SCR-05_closing.html">← SCR-05 閉店後の残数入力</a><a href="SCR-07_products.html">SCR-07 商品と在庫 →</a></nav>
+</main>
+</body>
+</html>

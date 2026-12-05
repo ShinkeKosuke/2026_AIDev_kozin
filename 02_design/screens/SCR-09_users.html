@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-09 利用者の管理 画面設計書</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">SCR-09・画面設計書</span>利用者の管理</h1>
+<div class="meta"><div><b>画面ID</b>SCR-09</div><div><b>紙芝居の番号</b>⑨</div><div><b>使う人</b>店長</div><div><b>対象</b>STEP1</div><div><b>更新日</b>2026-12-05</div></div>
+<h2>1. 目的</h2><p>このシステムを使う人の追加・役割の変更・パスワードの作り直し・利用停止を行う。</p>
+<h2>2. 使うタイミング</h2><p>スタッフが新しく使い始めるとき、パスワードを忘れたとき、使わなくなったとき。</p>
+<h2>3. 関連する要件</h2><ul><li>CLAUDE.md 4-3 F ログイン・利用者の管理</li><li>CLAUDE.md 9章 役割は店長・スタッフの2つだけ</li></ul>
+<h2>4. 画面のレイアウト（上から順）</h2><div class="box"><table><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody><tr><td>ヘッダー</td><td>‹ もどる、見出し「利用者の管理」、補足「店長だけが使える画面です」</td></tr><tr><td>利用者の一覧</td><td>名前（自分には「あなた」）、ログインID、役割のラベル、変更ボタン</td></tr><tr><td>利用者を追加</td><td>名前、ログインID、役割（店長／スタッフ）、役割の説明、追加ボタン</td></tr><tr><td>リンク</td><td>ログアウト</td></tr><tr><td>タブバー</td><td>共通（どれも選択しない）</td></tr></tbody></table></div>
+<h2>5. 表示項目</h2><div class="box"><table><thead><tr><th>項目</th><th>内容・データのもと</th><th>備考</th></tr></thead><tbody><tr><td>名前</td><td>利用者の名前</td><td>利用停止中は灰色で「停止中」</td></tr><tr><td>ログインID</td><td>利用者のログインID</td><td>—</td></tr><tr><td>役割</td><td>店長（オレンジ）／スタッフ（青）</td><td>文字でも出す</td></tr></tbody></table></div>
+<h2>6. 入力項目</h2><div class="box"><table><thead><tr><th>項目</th><th>種類</th><th>必須</th><th>初期値</th><th>入力チェック</th><th>エラー時の文言</th></tr></thead><tbody><tr><td>名前</td><td>文字</td><td>必須</td><td>空</td><td>1〜20文字</td><td>名前を入れてください</td></tr><tr><td>ログインID</td><td>文字</td><td>必須</td><td>空</td><td>半角英数字 3〜20文字。ほかの人と同じは不可</td><td>このログインIDはもう使われています</td></tr><tr><td>役割</td><td>店長／スタッフ</td><td>必須</td><td>スタッフ</td><td>—</td><td>—</td></tr></tbody></table></div>
+<h2>7. 操作と画面遷移</h2><div class="box"><table><thead><tr><th>操作</th><th>動作</th><th>遷移先</th></tr></thead><tbody><tr><td>追加して、はじめのパスワードを作る</td><td>利用者を追加し、はじめのパスワード（12文字）を作って一度だけ表示する</td><td>—（パスワードを表示する小窓）</td></tr><tr><td>変更</td><td>小窓で、役割の変更・パスワードの作り直し・利用停止／再開をする</td><td>—（同じ画面の小窓）</td></tr><tr><td>ログアウト</td><td>ログアウトする</td><td><a href="SCR-00_login.html">SCR-00</a> ログイン</td></tr><tr><td>‹ もどる</td><td>ホームに戻る</td><td><a href="SCR-01_home.html">SCR-01</a> ホーム</td></tr></tbody></table></div>
+<h2>8. 処理・業務ルール</h2><ol><li>はじめのパスワードと作り直したパスワードは、小窓に一度だけ表示する。保存するのはハッシュ化した値だけ。</li><li>店長は最低1人必要。最後の店長の役割をスタッフにしたり、利用停止にしたりはできない。</li><li>自分自身は利用停止にできない。</li><li>利用者は消さずに「利用停止」にする（過去の記録に名前を残すため）。</li><li>メールでのパスワード再設定は作らない。</li><li>パスワードを作り直したときと利用停止にしたときは、その人のログインをすぐに切る（ほかの端末でも）。パスワードを作り直すと、ログインの失敗回数とロックも元に戻す。</li><li>自分のパスワードを作り直したときは、自分もログインし直しになる。</li></ol>
+<h2>9. メッセージ</h2><div class="box"><table><thead><tr><th>場面</th><th>表示する文言・動き</th></tr></thead><tbody><tr><td>追加したとき</td><td>○○さんを追加しました。はじめのパスワードは「xxxx」です。この画面を閉じると二度と表示されないので、本人に伝えてください。</td></tr><tr><td>最後の店長を変えようとした</td><td>店長が1人もいなくなるため、変更できません。</td></tr><tr><td>ログインIDが重複</td><td>このログインIDはもう使われています。</td></tr><tr><td>自分を利用停止にしようとした</td><td>「利用停止にする」は押せない（自分自身は利用停止にできません。）</td></tr><tr><td>パスワードを作り直したとき</td><td>小窓に新しいパスワードを一度だけ表示する（コピーするボタンつき）</td></tr><tr><td>役割を変えたとき</td><td>○○さんの役割を「店長／スタッフ」にしました。</td></tr><tr><td>利用停止にした人がログインしようとした</td><td>このIDは今使えません。店長に確認してください。（SCR-00）</td></tr></tbody></table></div>
+<h2>10. 使うデータ</h2><div class="box"><table><thead><tr><th>データ</th><th>読む／書く</th><th>内容</th></tr></thead><tbody><tr><td>利用者（users）</td><td>読む・書く</td><td>名前、ログインID、パスワードのハッシュ、役割、利用中かどうか</td></tr></tbody></table></div><p>データの全体は <a href="index.html#data">画面設計書の一覧の「データの一覧」</a> を参照。</p>
+<h2>11. 権限</h2><ul><li>店長だけが使える。スタッフが URL を開いたときは「この画面は店長だけが使えます」と表示してホームへ戻す。</li></ul>
+<h2>12. STEP2 での拡張（今は作らない）</h2><ul class="s2"><li>変更なし。</li></ul>
+<h2>13. 未決事項・補足</h2><div class="note"><ul><li>スタッフ本人がパスワードを変える画面は作っていない（店長が作り直す運用）。必要になれば追加する。</li></ul></div>
+<nav class="pager" aria-label="前後の画面"><a href="SCR-08_instagram.html">← SCR-08 Instagram 投稿文の下書き</a><a href="SCR-10_product-form.html">SCR-10 商品の登録 →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+# はなまる商店 業務ツール（STEP1）ローカル開発環境
+# 起動：このフォルダ（03_implementation）で docker compose up -d　→　http://localhost:8080
+# DB の中身を見る（任意）：docker compose --profile tools up -d adminer　→　http://localhost:8081
+
+# フォルダを移してもデータ（DB・写真）の保存先が変わらないよう、プロジェクト名を固定する
+name: 2026_AIDev_kozin
+
+services:
+  # 入口の Web サーバー。アプリへの中継と、商品写真（/uploads/）の配信
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - uploads:/var/www/uploads:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  # Next.js アプリ（開発モード。ソースを書き換えると自動で反映される）
+  app:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    env_file: .env
+    environment:
+      TZ: Asia/Tokyo
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Windows 側のフォルダ（/mnt/c）をマウントしているため、ファイルの変更をポーリングで検知する
+      WATCHPACK_POLLING: "true"
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - .:/app
+      # テストのコードは 04_test/unit に置き、コンテナの中では /app/tests として使う
+      - ../04_test/unit:/app/tests
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "npm install --no-audit --no-fund && npx prisma generate && npm run dev"
+    restart: unless-stopped
+
+  # データベース（MySQL 8.4 LTS）。PC の外には公開しない
+  db:
+    image: mysql:8.4
+    environment:
+      TZ: Asia/Tokyo
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    # 文字コードは utf8mb4。設定ファイルではなく起動オプションで渡す
+    # （Windows 側のフォルダのファイルは誰でも書き込める扱いになり、MySQL が設定ファイルとして読まないため）
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --skip-name-resolve
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # 開発用：ブラウザでテーブルの中身を見る（--profile tools を付けたときだけ起動）
+  adminer:
+    image: adminer
+    profiles: ["tools"]
+    ports:
+      - "8081:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      - db
+
+volumes:
+  db-data:
+  node_modules:
+  next_cache:
+  uploads:

@@ -1,0 +1,781 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>はなまる商店 ネットショップ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky header with shop/admin switch; shop = product grid + side cart sheet; admin = tab rail + work area */
+:root{
+  --bg:#F5F6F1; --surface:#FFFFFF; --sunk:#ECEDE6; --ink:#29241F; --muted:#6D6860; --line:#DFDED6;
+  --accent:#C2413A; --accent-ink:#FFFFFF; --accent-soft:#F7E3E0;
+  --leaf:#3B7763; --leaf-soft:#DDEEE6; --amber:#A86A12; --amber-soft:#F8EBD3; --grey-soft:#E7E6E1;
+  --sw-s:48%; --sw-l:84%; --sw-ink:#3A2F27;
+  --shadow:0 1px 2px rgb(40 30 20 / .06), 0 8px 24px rgb(40 30 20 / .08);
+  --f-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B1917; --surface:#25221F; --sunk:#2E2A26; --ink:#F1ECE5; --muted:#A9A198; --line:#3B3631;
+  --accent:#E8695F; --accent-ink:#1B1917; --accent-soft:#40231F;
+  --leaf:#72C2A6; --leaf-soft:#1E352D; --amber:#E2A84F; --amber-soft:#3A2D18; --grey-soft:#34302B;
+  --sw-s:26%; --sw-l:30%; --sw-ink:#F1ECE5; --shadow:0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1917; --surface:#25221F; --sunk:#2E2A26; --ink:#F1ECE5; --muted:#A9A198; --line:#3B3631;
+  --accent:#E8695F; --accent-ink:#1B1917; --accent-soft:#40231F;
+  --leaf:#72C2A6; --leaf-soft:#1E352D; --amber:#E2A84F; --amber-soft:#3A2D18; --grey-soft:#34302B;
+  --sw-s:26%; --sw-l:30%; --sw-ink:#F1ECE5; --shadow:0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .3); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.3;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.label{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:auto}
+.brand b{font-family:var(--f-display);font-weight:900;font-size:20px;letter-spacing:.04em}
+.brand small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
+.switch{display:flex;background:var(--sunk);border-radius:999px;padding:4px;gap:2px}
+.switch a{padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:700;font-size:13px;white-space:nowrap}
+.switch a[aria-current="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.modepill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-weight:700}
+.modepill.live{background:var(--leaf-soft);color:var(--leaf)}
+
+/* buttons & form */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;line-height:1.3}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.ai{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.field{display:grid;gap:4px}
+.field span{font-size:13px;font-weight:700}
+.field em{font-style:normal;font-weight:400;color:var(--muted);font-size:12px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-width:0}
+textarea{resize:vertical;min-height:90px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;background:var(--surface)}
+.chip input{margin:0}
+
+/* pills */
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.st-new{background:var(--accent-soft);color:var(--accent)}
+.st-packing{background:var(--amber-soft);color:var(--amber)}
+.st-shipped{background:var(--leaf-soft);color:var(--leaf)}
+.st-cancel{background:var(--grey-soft);color:var(--muted)}
+
+/* shop */
+.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:28px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hero h1{font-size:clamp(24px,4vw,36px);font-weight:900}
+.hero p{margin:6px 0 0;color:var(--muted);max-width:40em}
+.shipnote{display:grid;gap:2px;font-size:13px;background:var(--sunk);border-radius:12px;padding:10px 14px}
+.shipnote b{font-family:var(--f-display)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding-block:18px 6px}
+.filters button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;color:var(--muted)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding-block:12px 120px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pcard .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard h3{font-size:16px;font-weight:700}
+.pcard .catch{font-size:13px;color:var(--muted);margin:0}
+.pcard .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.price{font-family:var(--f-display);font-weight:900;font-size:19px}
+.price small{font-family:var(--f-body);font-size:11px;font-weight:400;color:var(--muted);margin-left:2px}
+.swatch{aspect-ratio:4/3;max-width:100%;width:100%;display:grid;place-items:center;background:hsl(var(--h) var(--sw-s) var(--sw-l));color:var(--sw-ink);position:relative;overflow:hidden}
+.swatch span{font-family:var(--f-display);font-weight:900;font-size:56px;opacity:.75}
+.swatch img{width:100%;height:100%;object-fit:cover;display:block}
+.swatch .tag{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--surface);color:var(--ink)}
+.swatch .tag.out{background:var(--ink);color:var(--bg)}
+.swatch .tag.low{background:var(--accent);color:var(--accent-ink)}
+.algs{font-size:11px;color:var(--muted)}
+.cartfab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;box-shadow:var(--shadow);border-radius:999px;padding:12px 20px;font-size:15px}
+.cartfab .count{background:var(--accent-ink);color:var(--accent);border-radius:999px;padding:0 8px;font-size:13px}
+
+/* sheet / modal */
+.scrim{position:fixed;inset:0;background:rgb(20 15 10 / .45);z-index:40;display:flex;justify-content:flex-end}
+.scrim.center{justify-content:center;align-items:flex-start;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 12px 24px}
+.sheet{background:var(--bg);width:min(460px,100%);height:100%;overflow:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 20px;display:flex;flex-direction:column;gap:14px}
+.modal{background:var(--bg);width:min(720px,100%);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mhead h2{font-size:20px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.qty button{border:0;background:none;width:30px;height:30px;font-weight:700}
+.qty b{min-width:22px;text-align:center}
+.totals{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{font-family:var(--f-display);font-weight:900;font-size:20px;border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+.done{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px}
+
+/* admin */
+.admin{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding-block:22px 80px}
+.rail{display:flex;flex-direction:column;gap:4px;position:sticky;top:80px;align-self:start}
+.rail a{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+.rail a[aria-current="true"]{background:var(--surface);box-shadow:var(--shadow)}
+.rail .badge{background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:11px;padding:0 7px;min-width:20px;text-align:center}
+.rail .hint{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.6;padding:0 6px}
+@media (max-width:760px){
+  .admin{grid-template-columns:minmax(0,1fr)}
+  .rail{flex-direction:row;overflow-x:auto;position:static;padding-bottom:4px}
+  .rail a{white-space:nowrap;gap:6px}
+  .rail .hint{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pagehead h2{font-size:24px;font-weight:900}
+.pagehead p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.panel h3{font-size:16px;margin-bottom:10px}
+.stack{display:grid;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none;color:inherit;display:grid;gap:2px}
+.tile b{font-family:var(--f-display);font-size:30px;font-weight:900;line-height:1.2}
+.tile.alert b{color:var(--accent)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo li{display:flex;gap:10px;align-items:flex-start}
+.todo .dot{width:10px;height:10px;border-radius:50%;margin-top:8px;flex:none;background:var(--line)}
+.todo .dot.red{background:var(--accent)} .todo .dot.amber{background:var(--amber)} .todo .dot.green{background:var(--leaf)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:13px}
+.bar .track{height:10px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.05em;background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+tr.clickable{cursor:pointer} tr.clickable:hover td{background:var(--sunk)}
+td .thumb{width:44px;height:44px;border-radius:8px;aspect-ratio:auto}
+td .thumb span{font-size:20px}
+.stockctl{display:inline-flex;align-items:center;gap:4px}
+.stockctl input{width:64px;text-align:center;padding:5px}
+.stocklow{color:var(--accent);font-weight:700}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs2 button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.tabs2 button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.inq{display:grid;gap:10px}
+.inq .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.inq blockquote{margin:0;padding:10px 14px;background:var(--sunk);border-radius:10px;white-space:pre-wrap}
+.aiout{white-space:pre-wrap;background:var(--surface);border:1px dashed var(--muted);border-radius:12px;padding:12px 14px;min-height:60px}
+.ainote{font-size:12px;color:var(--muted)}
+.empty{text-align:center;padding:40px 16px;color:var(--muted);display:grid;gap:12px;justify-items:center}
+.photo{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;align-items:center}
+.photo .swatch{border-radius:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:60;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+.loading{padding:80px 16px;text-align:center;color:var(--muted)}
+.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:f}
+.flow div{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:13px}
+.flow b{display:block;font-family:var(--f-display)}
+@media (prefers-reduced-motion:no-preference){.pcard{transition:transform .15s} .pcard:hover{transform:translateY(-2px)}}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#shop" aria-label="はなまる商店 トップ">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"><path d="M20 8c4-6 11-2 9 3 6-1 8 7 2 9 5 4 0 11-5 8 0 6-8 7-9 1-5 4-11-2-7-7-6-1-5-9 1-9-2-5 5-9 9-5z"/><path d="M20 15c3 0 6 2 6 5s-3 6-6 6-6-2-6-5 2-4 5-4 4 2 4 3"/></g></svg>
+    <span><b>はなまる商店</b><small>手づくり焼き菓子</small></span>
+  </a>
+  <span id="modepill" class="modepill" hidden></span>
+  <nav class="switch" aria-label="表示の切り替え">
+    <a href="#shop" id="sw-shop">お客様のお店</a>
+    <a href="#today" id="sw-admin">店長の管理画面</a>
+  </nav>
+</div></header>
+
+<main id="main"><div class="loading">お店のデータを読み込んでいます…</div></main>
+<div id="layer"></div>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "style") el.style.cssText = v;
+    else if (k === "value") el.value = v;
+    else if (k === "checked") el.checked = !!v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) { if (c == null || c === false) continue; el.append(c instanceof Node ? c : String(c)); }
+  return el;
+}
+const yen = n => "¥" + Math.round(Number(n) || 0).toLocaleString("ja-JP");
+const rid = () => Math.random().toString(36).slice(2, 10);
+const fmtDate = ms => { const d = new Date(ms); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const ALLERGENS = ["小麦", "卵", "乳", "えび", "かに", "そば", "落花生", "くるみ", "アーモンド", "ごま", "大豆"];
+const CATS = ["クッキー", "焼き菓子", "ケーキ", "ギフト"];
+const STATUS = { new: "新しい注文", packing: "箱詰め中", shipped: "発送済み", cancel: "キャンセル" };
+const SHIP_FEE = 880, FREE_OVER = 5000, LOW = 5;
+let toastTimer;
+function toast(msg) { const old = $(".toast"); if (old) old.remove(); const t = h("div", { class: "toast", role: "status" }, msg); document.body.append(t); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 2600); }
+async function copy(text, el) {
+  try { await navigator.clipboard.writeText(text); toast("コピーしました"); }
+  catch { if (el && el.select) { el.focus(); el.select(); } toast("文章を選択しました。長押し（またはCtrl+C）でコピーしてください"); }
+}
+
+/* ---------- state ---------- */
+const S = { products: [], orders: [], inquiries: [], loaded: { products: false, orders: false, inquiries: false }, cart: {}, filter: "すべて", orderFilter: "open", inqFilter: "open", mode: "", seed: null, aiDrafts: {} };
+let store = null, sample = null;
+try { S.cart = JSON.parse(localStorage.getItem("hanamaru-cart") || "{}") || {}; } catch { S.cart = {}; }
+const saveCart = () => { try { localStorage.setItem("hanamaru-cart", JSON.stringify(S.cart)); } catch {} };
+const prod = id => S.products.find(p => p.id === id);
+
+/* ---------- storage: shared db when available, otherwise an in-browser demo ---------- */
+function memoryStore(seed) {
+  const data = {}, subs = {};
+  for (const col of ["products", "orders", "inquiries"]) {
+    data[col] = new Map(); subs[col] = [];
+    for (const d of (seed?.[col] || [])) { const { id, ...rest } = d; data[col].set(id || rid(), rest); }
+  }
+  const emit = col => { const arr = [...data[col]].map(([id, d]) => ({ id, ...d })); subs[col].forEach(f => f(arr)); };
+  return {
+    sub(col, f) { subs[col].push(f); setTimeout(() => emit(col)); },
+    async add(col, d) { const id = rid(); data[col].set(id, d); emit(col); return id; },
+    async set(col, id, d) { data[col].set(id, d); emit(col); },
+    async update(col, id, p) { data[col].set(id, { ...data[col].get(id), ...p }); emit(col); },
+    async del(col, id) { data[col].delete(id); emit(col); },
+  };
+}
+function dbStore(db) {
+  return {
+    sub(col, f, onErr) { db.collection(col).onSnapshot(s => f(s.docs.map(d => ({ id: d.id, ...d.data() }))), e => onErr && onErr(e)); },
+    async add(col, d) { const r = await db.collection(col).add(d); return r.id; },
+    set: (col, id, d) => db.collection(col).doc(id).set(d),
+    update: (col, id, p) => db.collection(col).doc(id).update(p),
+    del: (col, id) => db.collection(col).doc(id).delete(),
+  };
+}
+async function loadSeed() {
+  if (S.seed) return S.seed;
+  try { const r = await fetch("seed.json"); S.seed = await r.json(); } catch { S.seed = { products: [], orders: [], inquiries: [] }; }
+  return S.seed;
+}
+async function loadSampleData() {
+  const seed = await loadSeed();
+  try {
+    for (const col of ["products", "orders", "inquiries"]) for (const d of seed[col]) { const { id, ...rest } = d; await store.set(col, id, rest); }
+    toast("サンプルデータを入れました");
+  } catch (e) { toast("保存できませんでした。編集できる権限があるか確認してください"); }
+}
+
+async function boot() {
+  let db = null;
+  try { db = window.claude ? await window.claude.use("db") : null; } catch { db = null; }
+  if (db) { store = dbStore(db); S.mode = "live"; }
+  else { store = memoryStore(await loadSeed()); S.mode = "demo"; }
+  const pill = $("#modepill"); pill.hidden = false;
+  pill.textContent = S.mode === "live" ? "データ保存中" : "おためしモード";
+  pill.className = "modepill" + (S.mode === "live" ? " live" : "");
+  pill.title = S.mode === "live" ? "注文・在庫はクラウドに保存され、他の端末にも反映されます" : "このブラウザの中だけで動いています。再読み込みで元に戻ります";
+  const timer = setTimeout(() => { for (const k in S.loaded) S.loaded[k] = true; render(); }, 10000);
+  for (const col of ["products", "orders", "inquiries"]) {
+    store.sub(col, arr => { S[col] = arr; S.loaded[col] = true; if (Object.values(S.loaded).every(Boolean)) clearTimeout(timer); onData(col); },
+      () => { S.loaded[col] = true; render(); });
+  }
+  try { sample = window.claude ? await window.claude.use("sample") : null; } catch { sample = null; }
+  render();
+}
+function onData(col) {
+  S.products.sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999));
+  S.orders.sort((a, b) => b.createdAt - a.createdAt);
+  S.inquiries.sort((a, b) => b.createdAt - a.createdAt);
+  render();
+  if (col === "products" && $("#cartsheet")) renderCart();
+}
+
+/* ---------- AI ---------- */
+function aiErr(e) {
+  const c = e && e.code;
+  if (c === "not_granted") return "AIの利用が許可されませんでした。この機能は使わずに手で入力できます。";
+  if (c === "rate_limited") return "AIが混み合っています。1分ほど待ってからもう一度押してください。";
+  if (c === "cancelled") return "止めました。";
+  if (c === "images_unavailable") return "写真をAIに送れませんでした。写真なしでもう一度お試しください。";
+  return "AIからうまく返事がありませんでした。もう一度押してみてください。";
+}
+const aiUnavailable = () => h("p", { class: "ainote" }, "AIアシスタントは、Claudeの画面でこのページを開いたときに使えます。");
+async function photoBlob(dataUrl) { try { const r = await fetch(dataUrl); return await r.blob(); } catch { return null; } }
+
+/* ---------- routing ---------- */
+const ADMIN = ["today", "orders", "products", "inquiries"];
+function view() { const v = (location.hash || "#shop").slice(1); return ADMIN.includes(v) ? v : "shop"; }
+window.addEventListener("hashchange", () => { $("#layer").replaceChildren(); render(); window.scrollTo(0, 0); });
+
+function render() {
+  const v = view();
+  $("#sw-shop").setAttribute("aria-current", v === "shop");
+  $("#sw-admin").setAttribute("aria-current", v !== "shop");
+  const main = $("#main");
+  if (!store || !Object.values(S.loaded).every(Boolean)) { main.replaceChildren(h("div", { class: "loading" }, "お店のデータを読み込んでいます…")); return; }
+  const y = window.scrollY;
+  main.replaceChildren(v === "shop" ? shopView() : adminView(v));
+  window.scrollTo(0, y);
+}
+
+/* ---------- product visual ---------- */
+function swatch(p, extraClass = "") {
+  const el = h("div", { class: "swatch " + extraClass, style: `--h:${p.hue ?? 30}` });
+  if (p.photo) el.append(h("img", { src: p.photo, alt: p.name }));
+  else el.append(h("span", { "aria-hidden": "true" }, (p.name || "？").replace(/^(はなまる|焦がしバターの|ごろごろ|瀬戸内|季節の|塩)/, "").slice(0, 1)));
+  return el;
+}
+
+/* ================= SHOP ================= */
+function shopView() {
+  const live = S.products.filter(p => p.published !== false);
+  const cats = ["すべて", ...CATS.filter(c => live.some(p => p.category === c))];
+  const list = S.filter === "すべて" ? live : live.filter(p => p.category === S.filter);
+  const frag = h("div", null,
+    h("section", { class: "hero" }, h("div", { class: "wrap" },
+      h("div", null, h("h1", null, "焼きたてのおいしさを、遠くのあなたへ。"),
+        h("p", null, "地元で愛されてきた はなまる商店 の焼き菓子を、全国へお届けします。ひとつずつ手づくりのため、ご注文から3日以内に発送します。")),
+      h("div", { class: "shipnote" }, h("b", null, "送料 全国一律 " + yen(SHIP_FEE)), h("span", null, yen(FREE_OVER) + "以上のご注文で送料無料"), h("span", { class: "muted" }, "常温便でお届け・ギフト包装無料")))),
+    h("div", { class: "wrap" },
+      h("div", { class: "filters", role: "group", "aria-label": "カテゴリ" }, cats.map(c => h("button", { "aria-pressed": S.filter === c, onclick: () => { S.filter = c; render(); } }, c))),
+      list.length ? h("div", { class: "pgrid" }, list.map(productCard)) :
+        h("div", { class: "empty" }, h("p", null, "ただいま準備中です。商品は店長の管理画面から登録できます。"), h("a", { class: "btn", href: "#products" }, "商品を登録する")),
+      h("section", { class: "panel", style: "margin-bottom:120px" }, inquiryForm())));
+  const n = Object.values(S.cart).reduce((a, b) => a + b, 0);
+  if (n) frag.append(h("button", { class: "btn primary cartfab", onclick: openCart }, "カートを見る ", h("span", { class: "count num" }, n)));
+  return frag;
+}
+function productCard(p) {
+  const out = (p.stock || 0) <= 0, low = !out && p.stock <= LOW;
+  const sw = swatch(p);
+  if (out) sw.append(h("span", { class: "tag out" }, "売り切れ"));
+  else if (low) sw.append(h("span", { class: "tag low" }, "残り" + p.stock + "点"));
+  return h("article", { class: "pcard" }, sw,
+    h("div", { class: "body" },
+      h("h3", null, p.name, p.unit ? h("span", { class: "muted small" }, "　" + p.unit) : null),
+      h("p", { class: "catch" }, p.catch || ""),
+      h("details", null, h("summary", { class: "small muted" }, "くわしく見る"),
+        h("p", { class: "small", style: "margin:6px 0" }, p.desc || ""),
+        h("p", { class: "algs", style: "margin:0" }, "アレルギー: " + ((p.allergens || []).join("・") || "特定原材料なし")),
+        h("p", { class: "algs", style: "margin:0" }, "日持ち: " + (p.shelf || "お問い合わせください"))),
+      h("div", { class: "row" },
+        h("span", { class: "price num" }, yen(p.price), h("small", null, "税込")),
+        h("button", { class: "btn primary sm", disabled: out, onclick: () => addToCart(p.id) }, out ? "入荷待ち" : "カートに入れる"))));
+}
+function addToCart(id) {
+  const p = prod(id); const cur = S.cart[id] || 0;
+  if (cur + 1 > (p.stock || 0)) { toast("在庫がこれ以上ありません"); return; }
+  S.cart[id] = cur + 1; saveCart(); render(); toast(p.name + " をカートに入れました");
+}
+function cartLines() { return Object.entries(S.cart).map(([id, qty]) => ({ p: prod(id), qty })).filter(l => l.p && l.qty > 0); }
+function calc(lines) { const subtotal = lines.reduce((a, l) => a + l.p.price * l.qty, 0); const shipping = subtotal === 0 || subtotal >= FREE_OVER ? 0 : SHIP_FEE; return { subtotal, shipping, total: subtotal + shipping }; }
+
+const checkout = { name: "", tel: "", email: "", zip: "", addr: "", wishDate: "", payment: "クレジットカード", note: "" };
+let lastOrder = null;
+function openCart() { lastOrder = null; $("#layer").replaceChildren(h("div", { class: "scrim", id: "cartsheet", onclick: e => { if (e.target.id === "cartsheet") closeLayer(); } }, h("aside", { class: "sheet", "aria-label": "カート" }))); renderCart(); }
+function closeLayer() { $("#layer").replaceChildren(); render(); }
+function renderCart() {
+  const sheet = $("#cartsheet .sheet"); if (!sheet) return;
+  if (lastOrder) {
+    sheet.replaceChildren(h("div", { class: "mhead" }, h("h2", null, "ご注文ありがとうございます"), h("button", { class: "btn ghost", onclick: closeLayer }, "閉じる")),
+      h("div", { class: "done" }, h("p", { style: "margin:0" }, "注文番号 ", h("b", { class: "num" }, lastOrder.no)),
+        h("p", { style: "margin:0" }, `${lastOrder.customer.name} 様、ご注文を受け付けました。確認のご連絡を ${lastOrder.customer.email || lastOrder.customer.tel} へお送りします。`),
+        h("p", { class: "muted small", style: "margin:0" }, "焼き上がりしだい、3日以内に発送します。発送したらお知らせします。")));
+    return;
+  }
+  const lines = cartLines(); const t = calc(lines);
+  const bind = k => ({ id: "co-" + k, value: checkout[k], oninput: e => { checkout[k] = e.target.value; } });
+  sheet.replaceChildren(
+    h("div", { class: "mhead" }, h("h2", null, "カート"), h("button", { class: "btn ghost", onclick: closeLayer }, "閉じる")),
+    lines.length ? h("div", null, lines.map(l => h("div", { class: "line" },
+      h("div", null, h("div", { style: "font-weight:700" }, l.p.name), h("div", { class: "muted small num" }, yen(l.p.price) + (l.p.stock <= LOW ? `（残り${l.p.stock}点）` : ""))),
+      h("div", { class: "qty" }, h("button", { "aria-label": "1つ減らす", onclick: () => { S.cart[l.p.id] = l.qty - 1; if (S.cart[l.p.id] <= 0) delete S.cart[l.p.id]; saveCart(); renderCart(); } }, "−"), h("b", { class: "num" }, l.qty),
+        h("button", { "aria-label": "1つ増やす", onclick: () => { if (l.qty + 1 > l.p.stock) { toast("在庫がこれ以上ありません"); return; } S.cart[l.p.id] = l.qty + 1; saveCart(); renderCart(); } }, "＋")),
+      h("b", { class: "num" }, yen(l.p.price * l.qty))))) : h("p", { class: "muted" }, "カートは空です。"),
+    lines.length ? h("div", { class: "totals num" },
+      h("div", null, h("span", null, "商品"), h("span", null, yen(t.subtotal))),
+      h("div", null, h("span", null, "送料"), h("span", null, t.shipping ? yen(t.shipping) : "無料")),
+      t.shipping ? h("div", { class: "small muted" }, h("span", null, `あと${yen(FREE_OVER - t.subtotal)}で送料無料`), h("span")) : null,
+      h("div", { class: "grand" }, h("span", null, "合計"), h("span", null, yen(t.total)))) : null,
+    lines.length ? h("form", { class: "stack", onsubmit: placeOrder },
+      h("h3", { style: "font-size:16px" }, "お届け先"),
+      h("label", { class: "field" }, h("span", null, "お名前"), h("input", { type: "text", required: true, autocomplete: "name", ...bind("name") })),
+      h("div", { class: "grid2" },
+        h("label", { class: "field" }, h("span", null, "電話番号"), h("input", { type: "tel", required: true, autocomplete: "tel", ...bind("tel") })),
+        h("label", { class: "field" }, h("span", null, "メールアドレス"), h("input", { type: "email", autocomplete: "email", ...bind("email") }))),
+      h("label", { class: "field" }, h("span", null, "郵便番号"), h("input", { type: "text", inputmode: "numeric", placeholder: "123-4567", autocomplete: "postal-code", ...bind("zip") })),
+      h("label", { class: "field" }, h("span", null, "ご住所"), h("input", { type: "text", required: true, autocomplete: "street-address", ...bind("addr") })),
+      h("div", { class: "grid2" },
+        h("label", { class: "field" }, h("span", null, "お届け希望日 ", h("em", null, "任意")), h("input", { type: "date", ...bind("wishDate") })),
+        h("label", { class: "field" }, h("span", null, "お支払い"), h("select", bind("payment"), ["クレジットカード", "コンビニ払い", "銀行振込"].map(x => h("option", { selected: checkout.payment === x }, x))))),
+      h("label", { class: "field" }, h("span", null, "ご要望 ", h("em", null, "のし・メッセージカードなど")), h("textarea", { rows: 2, style: "min-height:60px", ...bind("note") })),
+      h("button", { class: "btn primary", type: "submit", style: "padding:12px" }, "注文を確定する（" + yen(t.total) + "）"),
+      h("p", { class: "ainote", style: "margin:0" }, "※ 試作版のため、実際の決済は行われません。本番ではBASEなどの決済サービスにつなぎます。")) : null);
+}
+async function placeOrder(e) {
+  e.preventDefault();
+  const lines = cartLines(); if (!lines.length) return;
+  for (const l of lines) if (l.qty > (l.p.stock || 0)) { toast(`${l.p.name} の在庫が足りません（残り${l.p.stock}点）`); renderCart(); return; }
+  const t = calc(lines); const d = new Date();
+  const order = {
+    no: `HM-${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${Math.floor(100 + Math.random() * 900)}`,
+    createdAt: Date.now(), status: "new",
+    customer: { name: checkout.name.trim(), tel: checkout.tel.trim(), email: checkout.email.trim(), zip: checkout.zip.trim(), addr: checkout.addr.trim() },
+    items: lines.map(l => ({ pid: l.p.id, name: l.p.name, price: l.p.price, qty: l.qty })),
+    ...t, wishDate: checkout.wishDate, payment: checkout.payment, note: checkout.note.trim(),
+  };
+  const btn = e.submitter; if (btn) btn.disabled = true;
+  try {
+    await store.add("orders", order);
+    for (const l of lines) await store.update("products", l.p.id, { stock: Math.max(0, (prod(l.p.id)?.stock || 0) - l.qty) });
+    S.cart = {}; saveCart(); lastOrder = order; Object.assign(checkout, { note: "", wishDate: "" }); renderCart();
+  } catch { toast("注文を保存できませんでした。通信状態を確認して、もう一度お試しください"); if (btn) btn.disabled = false; }
+}
+function inquiryForm() {
+  const f = { name: "", contact: "", body: "" };
+  const form = h("form", { class: "stack", onsubmit: async e => {
+    e.preventDefault(); if (!f.body.trim()) return;
+    try { await store.add("inquiries", { createdAt: Date.now(), name: f.name.trim() || "お名前なし", contact: f.contact.trim(), body: f.body.trim(), status: "open", reply: "" }); form.reset(); f.body = ""; toast("お問い合わせを送りました。お返事までお待ちください"); }
+    catch { toast("送信できませんでした。もう一度お試しください"); }
+  } },
+    h("div", null, h("h2", { style: "font-size:20px" }, "お問い合わせ"), h("p", { class: "muted small", style: "margin:2px 0 0" }, "ギフトのご相談、アレルギー、お届け日など、お気軽にどうぞ。")),
+    h("div", { class: "grid2" },
+      h("label", { class: "field" }, h("span", null, "お名前"), h("input", { type: "text", id: "iq-name", oninput: e => f.name = e.target.value })),
+      h("label", { class: "field" }, h("span", null, "ご連絡先 ", h("em", null, "メールまたは電話")), h("input", { type: "text", id: "iq-contact", oninput: e => f.contact = e.target.value }))),
+    h("label", { class: "field" }, h("span", null, "内容"), h("textarea", { id: "iq-body", required: true, oninput: e => f.body = e.target.value })),
+    h("div", null, h("button", { class: "btn", type: "submit" }, "送信する")));
+  return form;
+}
+
+/* ================= ADMIN ================= */
+function adminView(v) {
+  const newOrders = S.orders.filter(o => o.status === "new").length;
+  const openInq = S.inquiries.filter(q => q.status !== "done").length;
+  const low = S.products.filter(p => p.published !== false && p.stock <= LOW).length;
+  const link = (id, label, badge) => h("a", { href: "#" + id, "aria-current": v === id }, label, badge ? h("span", { class: "badge num" }, badge) : null);
+  const body = v === "orders" ? ordersView() : v === "products" ? productsView() : v === "inquiries" ? inquiriesView() : todayView();
+  return h("div", { class: "wrap admin" },
+    h("nav", { class: "rail", "aria-label": "管理メニュー" },
+      link("today", "きょうの仕事"), link("orders", "注文", newOrders), link("products", "商品・在庫", low), link("inquiries", "お問い合わせ", openInq),
+      h("p", { class: "hint" }, "スマホからも同じ画面で操作できます。注文が入ると「注文」に数字が付きます。")),
+    h("section", { style: "min-width:0" }, body));
+}
+
+/* --- today --- */
+function todayView() {
+  const now = new Date(); const ym = `${now.getFullYear()}-${now.getMonth()}`;
+  const valid = S.orders.filter(o => o.status !== "cancel");
+  const monthSales = valid.filter(o => { const d = new Date(o.createdAt); return `${d.getFullYear()}-${d.getMonth()}` === ym; }).reduce((a, o) => a + o.total, 0);
+  const newO = S.orders.filter(o => o.status === "new"), packO = S.orders.filter(o => o.status === "packing");
+  const openQ = S.inquiries.filter(q => q.status !== "done");
+  const lowP = S.products.filter(p => p.published !== false && p.stock <= LOW).sort((a, b) => a.stock - b.stock);
+  const sold = {}; for (const o of valid) for (const it of o.items) sold[it.name] = (sold[it.name] || 0) + it.qty;
+  const top = Object.entries(sold).sort((a, b) => b[1] - a[1]).slice(0, 6); const max = top[0]?.[1] || 1;
+  const todos = [];
+  if (newO.length) todos.push(["red", `新しい注文が${newO.length}件あります。内容を確認して「箱詰め開始」にしましょう。`, "#orders"]);
+  if (packO.length) todos.push(["amber", `${packO.length}件を箱詰め中です。発送したら「発送済み」にして、お客様へ連絡しましょう。`, "#orders"]);
+  if (openQ.length) todos.push(["red", `お返事していないお問い合わせが${openQ.length}件あります。AIの返信案を使うと早く返せます。`, "#inquiries"]);
+  for (const p of lowP.slice(0, 4)) todos.push([p.stock === 0 ? "red" : "amber", `${p.name} が${p.stock === 0 ? "売り切れ" : "残り" + p.stock + "点"}です。焼き増しの予定を立てましょう。`, "#products"]);
+  if (!todos.length) todos.push(["green", "急ぎの仕事はありません。新商品の写真を撮ってInstagramに載せるチャンスです。", "#products"]);
+  const nameDate = `${now.getMonth() + 1}月${now.getDate()}日（${"日月火水木金土"[now.getDay()]}）`;
+
+  const adviceOut = h("div", { class: "aiout", hidden: true });
+  const adviceBtn = h("button", { class: "btn ai", disabled: !sample, onclick: async () => {
+    adviceBtn.disabled = true; adviceOut.hidden = false; adviceOut.textContent = "考えています…";
+    const stock = S.products.map(p => `${p.name}: 在庫${p.stock} / 販売数${sold[p.name] || 0}`).join("\n");
+    const prompt = `あなたは小さな焼き菓子店「はなまる商店」（従業員5名・1店舗）の店長を手伝うアシスタントです。ITが得意でない店長にもわかる、やさしい日本語で答えてください。\n\n今日は${nameDate}です。ネットショップの商品別の在庫数と、これまでのネット販売数は次のとおりです。\n${stock}\n\n未発送の注文: ${newO.length + packO.length}件 / 未返信のお問い合わせ: ${openQ.length}件\n\n次の3つを、それぞれ見出し付きで短く（全体で400字程度）書いてください。マークダウンの記号（#や*）は使わず、見出しは【】で囲んでください。\n【今週焼き増ししたい商品】優先順に3つまで、目安の数と理由。\n【売り方のひと工夫】季節やギフト需要をふまえた提案を1〜2個。\n【Instagramに載せるとよい話題】1つ。`;
+    try { await sample(prompt, { onText: ({ text }) => { adviceOut.textContent = text; } }); }
+    catch (e) { adviceOut.textContent = e.text || aiErr(e); }
+    finally { adviceBtn.disabled = false; }
+  } }, "AIに今週の仕込みを相談する");
+
+  return h("div", { class: "stack" },
+    h("div", { class: "pagehead" }, h("div", null, h("h2", null, "きょうの仕事"), h("p", null, nameDate + "　開店前にこの画面を見れば、やることがわかります。"))),
+    h("div", { class: "tiles" },
+      h("a", { class: "tile" + (newO.length ? " alert" : ""), href: "#orders" }, h("span", { class: "label" }, "新しい注文"), h("b", { class: "num" }, newO.length + "件")),
+      h("a", { class: "tile", href: "#orders" }, h("span", { class: "label" }, "発送待ち（箱詰め中）"), h("b", { class: "num" }, packO.length + "件")),
+      h("a", { class: "tile" + (openQ.length ? " alert" : ""), href: "#inquiries" }, h("span", { class: "label" }, "未返信のお問い合わせ"), h("b", { class: "num" }, openQ.length + "件")),
+      h("div", { class: "tile" }, h("span", { class: "label" }, `${now.getMonth() + 1}月のネット売上`), h("b", { class: "num" }, yen(monthSales)))),
+    h("div", { class: "cols" },
+      h("div", { class: "panel" }, h("h3", null, "やることリスト"),
+        h("ul", { class: "todo" }, todos.map(([c, t, href]) => h("li", null, h("span", { class: "dot " + c }), h("a", { href, style: "color:inherit" }, t))))),
+      h("div", { class: "panel" }, h("h3", null, "よく売れている商品（ネット）"),
+        top.length ? h("div", { class: "bars" }, top.map(([n, q]) => h("div", { class: "bar" }, h("span", { class: "nm", title: n }, n), h("span", { class: "track" }, h("span", { class: "fill", style: `display:block;width:${(q / max * 100).toFixed(1)}%` })), h("span", { class: "num muted" }, q + "個")))) : h("p", { class: "muted" }, "まだ注文がありません。"))),
+    h("div", { class: "panel stack" }, h("div", null, h("h3", { style: "margin-bottom:2px" }, "AIアシスタント：仕込みと売り方の相談"), h("p", { class: "muted small", style: "margin:0" }, "在庫と売れ行きを見て、焼き増しする商品やInstagramの話題を提案します。")),
+      h("div", null, adviceBtn), sample ? null : aiUnavailable(), adviceOut),
+    S.mode === "live" && !S.products.length ? h("div", { class: "panel empty" }, h("p", null, "まだ商品が登録されていません。"), h("button", { class: "btn", onclick: loadSampleData }, "サンプル商品（15種類）を入れてみる")) : null,
+    h("div", { class: "panel" }, h("h3", null, "ネットショップの1日の流れ"),
+      h("div", { class: "flow" },
+        h("div", null, h("b", null, "朝 10分"), "この画面で注文とお問い合わせを確認"),
+        h("div", null, h("b", null, "昼"), "注文を「箱詰め開始」にして準備"),
+        h("div", null, h("b", null, "集荷前"), "「発送済み」にして、連絡文をコピーして送る"),
+        h("div", null, h("b", null, "閉店後 5分"), "店頭で売れた分の在庫を入力"))));
+}
+
+/* --- orders --- */
+function ordersView() {
+  const groups = { open: o => o.status === "new" || o.status === "packing", shipped: o => o.status === "shipped", all: () => true };
+  const list = S.orders.filter(groups[S.orderFilter]);
+  const tab = (k, l) => h("button", { "aria-pressed": S.orderFilter === k, onclick: () => { S.orderFilter = k; render(); } }, l);
+  return h("div", null,
+    h("div", { class: "pagehead" }, h("div", null, h("h2", null, "注文"), h("p", null, "電話で受けた注文も「電話注文を入力」から登録すると、ネットの注文と一緒に管理できます。")),
+      h("button", { class: "btn", onclick: openPhoneOrder }, "電話注文を入力")),
+    h("div", { class: "tabs2" }, tab("open", "対応中"), tab("shipped", "発送済み"), tab("all", "すべて")),
+    list.length ? h("div", { class: "tablewrap" }, h("table", null,
+      h("thead", null, h("tr", null, ["受付", "注文番号", "お客様", "内容", "合計", "状態"].map(x => h("th", null, x)))),
+      h("tbody", null, list.map(o => h("tr", { class: "clickable", tabindex: 0, onclick: () => openOrder(o.id), onkeydown: e => { if (e.key === "Enter") openOrder(o.id); } },
+        h("td", { class: "num" }, fmtDate(o.createdAt)), h("td", { class: "num" }, o.no),
+        h("td", null, o.customer?.name || "", o.channel === "phone" ? h("span", { class: "muted small" }, "（電話）") : null),
+        h("td", { class: "small" }, o.items.map(i => `${i.name}×${i.qty}`).join("、")),
+        h("td", { class: "num" }, yen(o.total)), h("td", null, h("span", { class: "pill st-" + o.status }, STATUS[o.status]))))))) :
+      h("div", { class: "panel empty" }, h("p", null, S.orderFilter === "open" ? "対応中の注文はありません。" : "該当する注文はありません。")));
+}
+function shipMessage(o) {
+  return `${o.customer.name} 様\n\nこのたびは、はなまる商店をご利用いただき、ありがとうございます。\nご注文の商品（注文番号：${o.no}）を本日発送いたしました。\n\n` +
+    o.items.map(i => `・${i.name} × ${i.qty}`).join("\n") +
+    `\n\n${o.trackingNo ? "お問い合わせ番号：" + o.trackingNo + "\n" : ""}到着まで1〜3日ほどかかります。焼き菓子は直射日光・高温多湿を避けて保存してください。\n\nまたのご利用を、スタッフ一同お待ちしております。\nはなまる商店　佐藤`;
+}
+function openOrder(id) {
+  const o = S.orders.find(x => x.id === id); if (!o) return;
+  const msgBox = h("textarea", { id: "shipmsg", rows: 10, readonly: true }, shipMessage(o));
+  const tracking = h("input", { type: "text", id: "tracking", placeholder: "例：1234-5678-9012", value: o.trackingNo || "", oninput: e => { o.trackingNo = e.target.value; msgBox.value = shipMessage(o); } });
+  const setStatus = async st => {
+    try {
+      const patch = { status: st }; if (o.trackingNo) patch.trackingNo = o.trackingNo;
+      await store.update("orders", o.id, patch);
+      if (st === "cancel" && o.status !== "cancel") for (const it of o.items) { const p = prod(it.pid); if (p) await store.update("products", p.id, { stock: (p.stock || 0) + it.qty }); }
+      toast("「" + STATUS[st] + "」にしました"); closeLayer();
+    } catch { toast("保存できませんでした。もう一度お試しください"); }
+  };
+  const addr = `〒${o.customer.zip || ""} ${o.customer.addr || ""}\n${o.customer.name} 様\nTEL ${o.customer.tel || ""}`;
+  modal(h("div", { class: "mhead" }, h("h2", null, "注文 " + o.no), h("span", { class: "pill st-" + o.status }, STATUS[o.status])),
+    h("div", { class: "cols" },
+      h("div", { class: "panel" }, h("h3", null, "注文内容"),
+        o.items.map(i => h("div", { class: "line", style: "grid-template-columns:minmax(0,1fr) auto" }, h("span", null, `${i.name} × ${i.qty}`), h("span", { class: "num" }, yen(i.price * i.qty)))),
+        h("div", { class: "totals num", style: "margin-top:10px" }, h("div", null, h("span", null, "送料"), h("span", null, o.shipping ? yen(o.shipping) : "無料")), h("div", { class: "grand" }, h("span", null, "合計"), h("span", null, yen(o.total))))),
+      h("div", { class: "panel" }, h("h3", null, "お届け先"),
+        h("dl", { class: "kv" }, h("dt", null, "お名前"), h("dd", null, o.customer.name), h("dt", null, "住所"), h("dd", null, `〒${o.customer.zip || ""} ${o.customer.addr || ""}`),
+          h("dt", null, "電話"), h("dd", null, o.customer.tel || "—"), h("dt", null, "メール"), h("dd", null, o.customer.email || "—"),
+          h("dt", null, "希望日"), h("dd", null, o.wishDate || "指定なし"), h("dt", null, "お支払い"), h("dd", null, o.payment || "—"), h("dt", null, "ご要望"), h("dd", null, o.note || "なし")),
+        h("div", { style: "margin-top:10px" }, h("button", { class: "btn sm", onclick: () => copy(addr) }, "送り状用に住所をコピー")))),
+    h("div", { class: "panel stack" }, h("h3", { style: "margin:0" }, "発送のお知らせ文"),
+      h("label", { class: "field" }, h("span", null, "配送のお問い合わせ番号 ", h("em", null, "入れると文に入ります")), tracking),
+      msgBox, h("div", null, h("button", { class: "btn sm", onclick: () => copy(msgBox.value, msgBox) }, "文章をコピー"))),
+    h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end" },
+      o.status !== "cancel" && o.status !== "shipped" ? h("button", { class: "btn ghost", onclick: () => setStatus("cancel") }, "キャンセルにする（在庫を戻す）") : null,
+      h("button", { class: "btn", onclick: closeLayer }, "閉じる"),
+      o.status === "new" ? h("button", { class: "btn primary", onclick: () => setStatus("packing") }, "箱詰め開始") : null,
+      o.status === "packing" ? h("button", { class: "btn primary", onclick: () => setStatus("shipped") }, "発送済みにする") : null));
+}
+function openPhoneOrder() {
+  const f = { name: "", tel: "", zip: "", addr: "", note: "", qty: {} };
+  const totalEl = h("b", { class: "num" }, yen(0));
+  const upd = () => { const lines = Object.entries(f.qty).map(([id, q]) => ({ p: prod(id), qty: q })).filter(l => l.p && l.qty > 0); totalEl.textContent = yen(calc(lines).total); };
+  modal(h("div", { class: "mhead" }, h("h2", null, "電話注文を入力"), h("button", { class: "btn ghost", onclick: closeLayer }, "閉じる")),
+    h("form", { class: "stack", onsubmit: async e => {
+      e.preventDefault();
+      const lines = Object.entries(f.qty).map(([id, q]) => ({ p: prod(id), qty: q })).filter(l => l.p && l.qty > 0);
+      if (!lines.length) { toast("商品の数を入れてください"); return; }
+      const t = calc(lines); const d = new Date();
+      try {
+        await store.add("orders", { no: `HM-${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${Math.floor(100 + Math.random() * 900)}`, channel: "phone", createdAt: Date.now(), status: "new",
+          customer: { name: f.name, tel: f.tel, email: "", zip: f.zip, addr: f.addr }, items: lines.map(l => ({ pid: l.p.id, name: l.p.name, price: l.p.price, qty: l.qty })), ...t, wishDate: "", payment: "代金引換", note: f.note });
+        for (const l of lines) await store.update("products", l.p.id, { stock: Math.max(0, (l.p.stock || 0) - l.qty) });
+        toast("電話注文を登録しました"); closeLayer();
+      } catch { toast("保存できませんでした"); }
+    } },
+      h("div", { class: "grid2" },
+        h("label", { class: "field" }, h("span", null, "お名前"), h("input", { type: "text", id: "po-name", required: true, oninput: e => f.name = e.target.value })),
+        h("label", { class: "field" }, h("span", null, "電話番号"), h("input", { type: "tel", id: "po-tel", oninput: e => f.tel = e.target.value }))),
+      h("div", { class: "grid2" },
+        h("label", { class: "field" }, h("span", null, "郵便番号"), h("input", { type: "text", id: "po-zip", oninput: e => f.zip = e.target.value })),
+        h("label", { class: "field" }, h("span", null, "住所"), h("input", { type: "text", id: "po-addr", oninput: e => f.addr = e.target.value }))),
+      h("div", { class: "tablewrap" }, h("table", { style: "min-width:0" }, h("tbody", null, S.products.map(p => h("tr", null, h("td", null, p.name, h("div", { class: "muted small num" }, yen(p.price) + "　在庫" + p.stock)),
+        h("td", { style: "width:90px" }, h("input", { type: "number", min: 0, max: p.stock, value: 0, id: "po-q-" + p.id, "aria-label": p.name + "の数", oninput: e => { f.qty[p.id] = Math.max(0, Math.min(p.stock, +e.target.value || 0)); upd(); } }))))))),
+      h("label", { class: "field" }, h("span", null, "メモ"), h("input", { type: "text", id: "po-note", oninput: e => f.note = e.target.value })),
+      h("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:8px" }, h("span", null, "合計（送料込み） ", totalEl), h("button", { class: "btn primary", type: "submit" }, "登録する"))));
+}
+
+/* --- products & stock --- */
+function productsView() {
+  const totalStockValue = S.products.reduce((a, p) => a + (p.stock || 0) * p.price, 0);
+  return h("div", null,
+    h("div", { class: "pagehead" }, h("div", null, h("h2", null, "商品・在庫"), h("p", null, "閉店後に、店頭で売れた分を「−」で減らすだけで、ネットの在庫も合います。在庫が" + LOW + "点以下になると赤く表示します。")),
+      h("button", { class: "btn primary", onclick: () => openEditor(null) }, "＋ 新しい商品を登録")),
+    S.products.length ? h("div", { class: "tablewrap" }, h("table", null,
+      h("thead", null, h("tr", null, ["", "商品", "価格", "在庫", "ネット掲載", ""].map(x => h("th", null, x)))),
+      h("tbody", null, S.products.map(p => {
+        const inp = h("input", { type: "number", min: 0, value: p.stock ?? 0, id: "stock-" + p.id, "aria-label": p.name + "の在庫", onchange: e => setStock(p, +e.target.value) });
+        return h("tr", null,
+          h("td", { style: "width:60px" }, swatch(p, "thumb")),
+          h("td", null, h("div", { style: "font-weight:700" }, p.name), h("div", { class: "muted small" }, [p.category, p.unit].filter(Boolean).join("・"))),
+          h("td", { class: "num" }, yen(p.price)),
+          h("td", null, h("div", { class: "stockctl" }, h("button", { class: "btn sm", "aria-label": "1つ減らす", onclick: () => setStock(p, (p.stock || 0) - 1) }, "−"), inp,
+            h("button", { class: "btn sm", "aria-label": "1つ増やす", onclick: () => setStock(p, (p.stock || 0) + 1) }, "＋")),
+            p.stock <= LOW ? h("div", { class: "small stocklow" }, p.stock === 0 ? "売り切れ" : "残りわずか") : null),
+          h("td", null, h("label", { class: "chip" }, h("input", { type: "checkbox", checked: p.published !== false, onchange: e => store.update("products", p.id, { published: e.target.checked }).then(() => toast(e.target.checked ? "ネットに表示しました" : "ネットから隠しました")) }), p.published !== false ? "表示中" : "非表示")),
+          h("td", { style: "white-space:nowrap" }, h("button", { class: "btn sm", onclick: () => openEditor(p.id) }, "編集"), " ", h("button", { class: "btn sm", onclick: () => openInsta(p.id) }, "Instagram文")));
+      })))) : h("div", { class: "panel empty" }, h("p", null, "まだ商品がありません。「新しい商品を登録」から1つ目を登録しましょう。"),
+        S.mode === "live" ? h("button", { class: "btn", onclick: loadSampleData }, "サンプル商品（15種類）を入れてみる") : null),
+    S.products.length ? h("p", { class: "muted small" }, `在庫の合計：${S.products.reduce((a, p) => a + (p.stock || 0), 0)}点（売価で ${yen(totalStockValue)} 分）`) : null);
+}
+async function setStock(p, n) {
+  n = Math.max(0, Math.floor(n || 0));
+  try { await store.update("products", p.id, { stock: n }); } catch { toast("在庫を保存できませんでした"); }
+}
+function readPhoto(file, maxSide, quality) {
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => { const s = Math.min(1, maxSide / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", quality)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("photo")); };
+    img.src = url;
+  });
+}
+function openEditor(id) {
+  const src = id ? prod(id) : null;
+  const p = src ? JSON.parse(JSON.stringify(src)) : { name: "", unit: "", price: 0, stock: 0, category: "クッキー", hue: Math.floor(Math.random() * 60), shelf: "製造から14日", allergens: [], catch: "", desc: "", memo: "", published: true, photo: null };
+  delete p.id;
+  const preview = h("div"); const drawPreview = () => preview.replaceChildren(swatch(p));
+  drawPreview();
+  const catchEl = h("input", { type: "text", id: "ed-catch", value: p.catch, oninput: e => p.catch = e.target.value });
+  const descEl = h("textarea", { id: "ed-desc", rows: 5, oninput: e => p.desc = e.target.value }, p.desc || "");
+  const status = h("p", { class: "ainote", style: "margin:0" });
+  const tagsOut = h("div", { class: "aiout small", hidden: true });
+  const algBox = h("div", { class: "chips" }, ALLERGENS.map(a => h("label", { class: "chip" }, h("input", { type: "checkbox", checked: p.allergens.includes(a), onchange: e => { p.allergens = e.target.checked ? [...p.allergens, a] : p.allergens.filter(x => x !== a); } }), a)));
+  const aiBtn = h("button", { class: "btn ai", type: "button", disabled: !sample, onclick: async () => {
+    if (!p.name.trim()) { status.textContent = "先に商品名を入れてください。"; return; }
+    aiBtn.disabled = true; status.textContent = p.photo ? "写真とメモを見て考えています…（30秒ほどかかります）" : "メモを見て考えています…";
+    const prompt = `あなたは地元の手づくり焼き菓子店「はなまる商店」のネットショップ担当です。お店の雰囲気は、あたたかく、親しみやすく、ていねい。\n次の商品の、ネットショップ用の文章を作ってください。${p.photo ? "添付の写真は店長がスマートフォンで撮った商品写真です。見た目の特徴（色・形・質感）も文章に生かしてください。" : ""}\n\n商品名: ${p.name}\n内容量: ${p.unit || "不明"}\n価格: ${p.price}円（税込）\nカテゴリ: ${p.category}\n店長のメモ（材料・こだわり・おすすめの食べ方など）: ${p.memo || "なし"}\n\nルール:\n- 事実はメモと写真にあることだけを使い、産地や賞などを作り話で足さない。\n- catch は25文字以内のひとこと。\n- desc は100〜150文字。食感や香りが伝わるように。最後に保存方法や食べ方のひと言を入れてもよい。\n- allergens は、メモから読み取れる原材料のうち次の中から該当するものだけ: ${ALLERGENS.join("、")}。分からなければ空の配列。\n- hashtags はInstagram用に日本語で6個（#付き）。\n\nJSONのみで答えてください: {"catch": "...", "desc": "...", "allergens": ["..."], "hashtags": ["#..."]}`;
+    try {
+      const opts = { modelTier: "default" };
+      if (p.photo) { const lim = await sample.limits().catch(() => null); const b = lim && lim.images ? await photoBlob(p.photo) : null; if (b) opts.images = [b]; }
+      const r = await sample.json(prompt, opts);
+      if (r.catch) { p.catch = r.catch; catchEl.value = r.catch; }
+      if (r.desc) { p.desc = r.desc; descEl.value = r.desc; }
+      if (Array.isArray(r.allergens) && r.allergens.length) { p.allergens = r.allergens.filter(a => ALLERGENS.includes(a)); algBox.querySelectorAll("label").forEach(l => { const cb = l.querySelector("input"); cb.checked = p.allergens.includes(l.textContent); }); }
+      if (Array.isArray(r.hashtags)) { tagsOut.hidden = false; tagsOut.textContent = "Instagram用ハッシュタグ案：" + r.hashtags.join(" "); }
+      status.textContent = "文章を入れました。気になるところは自由に直してください。アレルギー表示は必ず目で確認してください。";
+    } catch (e) { status.textContent = aiErr(e); }
+    finally { aiBtn.disabled = false; }
+  } }, "AIで紹介文をつくる");
+  const fileIn = h("input", { type: "file", accept: "image/*", id: "ed-photo", onchange: async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { p.photo = await readPhoto(f, 640, 0.72); drawPreview(); status.textContent = "写真を入れました。"; } catch { status.textContent = "写真を読み込めませんでした。JPEGかPNGの写真を選んでください。"; }
+  } });
+  const num = (k, extra) => h("input", { type: "number", min: 0, id: "ed-" + k, value: p[k], oninput: e => p[k] = Math.max(0, +e.target.value || 0), ...extra });
+  const txt = (k, extra) => h("input", { type: "text", id: "ed-" + k, value: p[k] || "", oninput: e => p[k] = e.target.value, ...extra });
+  modal(h("div", { class: "mhead" }, h("h2", null, src ? "商品を編集" : "新しい商品を登録"), h("button", { class: "btn ghost", onclick: closeLayer }, "閉じる")),
+    h("form", { class: "stack", onsubmit: async e => {
+      e.preventDefault(); if (!p.name.trim()) { toast("商品名を入れてください"); return; }
+      try {
+        if (src) await store.set("products", src.id, p);
+        else { p.sort = Math.max(0, ...S.products.map(x => x.sort || 0)) + 1; await store.add("products", p); }
+        toast("保存しました。ネットショップに反映されています"); closeLayer();
+      } catch { toast("保存できませんでした。写真が大きすぎる場合は別の写真でお試しください"); }
+    } },
+      h("div", { class: "photo" }, preview, h("div", { class: "stack", style: "gap:6px" }, h("label", { class: "field" }, h("span", null, "商品写真 ", h("em", null, "スマホで撮った写真でOK。自動で小さくします")), fileIn),
+        p.photo ? h("div", null, h("button", { class: "btn sm", type: "button", onclick: () => { p.photo = null; drawPreview(); } }, "写真を外す")) : null)),
+      h("div", { class: "grid2" },
+        h("label", { class: "field" }, h("span", null, "商品名"), txt("name", { required: true })),
+        h("label", { class: "field" }, h("span", null, "内容量 ", h("em", null, "例：8枚入")), txt("unit"))),
+      h("div", { class: "grid2" },
+        h("label", { class: "field" }, h("span", null, "価格（税込・円）"), num("price")),
+        h("label", { class: "field" }, h("span", null, "在庫"), num("stock")),
+        h("label", { class: "field" }, h("span", null, "カテゴリ"), h("select", { id: "ed-cat", onchange: e => p.category = e.target.value }, CATS.map(c => h("option", { selected: p.category === c }, c)))),
+        h("label", { class: "field" }, h("span", null, "日持ち"), txt("shelf"))),
+      h("div", { class: "panel stack", style: "background:var(--sunk)" },
+        h("div", null, h("h3", { style: "margin:0" }, "AIアシスタント：紹介文づくり"), h("p", { class: "muted small", style: "margin:2px 0 0" }, "材料やこだわりをメモ書きするだけで、写真も見ながら紹介文・キャッチコピー・ハッシュタグを考えます。")),
+        h("label", { class: "field" }, h("span", null, "店長のメモ ", h("em", null, "箇条書きでOK")), h("textarea", { id: "ed-memo", rows: 3, placeholder: "例：国産小麦、発酵バター、さくほろ食感、コーヒーに合う、母の日に人気", oninput: e => p.memo = e.target.value }, p.memo || "")),
+        h("div", null, aiBtn), sample ? null : aiUnavailable(), status, tagsOut),
+      h("label", { class: "field" }, h("span", null, "キャッチコピー"), catchEl),
+      h("label", { class: "field" }, h("span", null, "紹介文"), descEl),
+      h("div", { class: "field" }, h("span", null, "アレルギー（特定原材料など）"), algBox),
+      h("label", { class: "chip", style: "justify-self:start" }, h("input", { type: "checkbox", id: "ed-pub", checked: p.published !== false, onchange: e => p.published = e.target.checked }), "ネットショップに表示する"),
+      h("div", { style: "display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap" },
+        src ? h("button", { class: "btn ghost", type: "button", onclick: async () => { await store.update("products", src.id, { published: false }); toast("ネットから隠しました"); closeLayer(); } }, "ネットから隠す") : null,
+        h("button", { class: "btn", type: "button", onclick: closeLayer }, "やめる"),
+        h("button", { class: "btn primary", type: "submit" }, "保存する"))));
+}
+function openInsta(id) {
+  const p = prod(id); if (!p) return;
+  const out = h("textarea", { id: "insta-out", rows: 10, placeholder: "ここに投稿文が入ります" });
+  const tone = { v: "ふだんの紹介" };
+  const btn = h("button", { class: "btn ai", disabled: !sample, onclick: async () => {
+    btn.disabled = true; out.value = "考えています…";
+    const prompt = `焼き菓子店「はなまる商店」のInstagram投稿文を書いてください。店長の佐藤さんがお客様に語りかける、やわらかい口調で。\n\n商品: ${p.name}（${p.unit || ""}、${p.price}円）\n紹介文: ${p.desc || ""}\n在庫: ${p.stock}点\n投稿のねらい: ${tone.v}\n\nルール: 本文は150〜220文字、絵文字は2〜3個まで。最後に「ネットショップでも販売中です（プロフィールのリンクから）」と入れる。改行して日本語のハッシュタグを8個。投稿文だけを出力。`;
+    try { await sample(prompt, { onText: ({ text }) => { out.value = text; } }); }
+    catch (e) { out.value = e.text || aiErr(e); }
+    finally { btn.disabled = false; }
+  } }, "AIで投稿文をつくる");
+  modal(h("div", { class: "mhead" }, h("h2", null, "Instagram投稿文"), h("button", { class: "btn ghost", onclick: closeLayer }, "閉じる")),
+    h("div", { class: "photo" }, swatch(p), h("div", null, h("b", null, p.name), h("p", { class: "muted small", style: "margin:4px 0 0" }, p.catch || ""))),
+    h("label", { class: "field" }, h("span", null, "投稿のねらい"), h("select", { id: "insta-tone", onchange: e => tone.v = e.target.value }, ["ふだんの紹介", "焼き上がり・再入荷のお知らせ", "残りわずか・お早めに", "ギフト・季節の行事におすすめ", "ネットショップ開店のお知らせ"].map(x => h("option", null, x)))),
+    h("div", null, btn), sample ? null : aiUnavailable(), out,
+    h("div", { style: "display:flex;gap:8px;justify-content:flex-end" }, h("button", { class: "btn", onclick: () => copy(out.value, out) }, "文章をコピー")));
+}
+
+/* --- inquiries --- */
+function inquiriesView() {
+  const list = S.inquiries.filter(q => S.inqFilter === "all" || (S.inqFilter === "open" ? q.status !== "done" : q.status === "done"));
+  const tab = (k, l) => h("button", { "aria-pressed": S.inqFilter === k, onclick: () => { S.inqFilter = k; render(); } }, l);
+  return h("div", null,
+    h("div", { class: "pagehead" }, h("div", null, h("h2", null, "お問い合わせ"), h("p", null, "ネットショップのフォームから届いた質問です。InstagramのDMや電話の相談もここに書いておくと、返し忘れを防げます。")),
+      h("button", { class: "btn", onclick: openManualInquiry }, "DM・電話の相談をメモ")),
+    h("div", { class: "tabs2" }, tab("open", "未返信"), tab("done", "返信済み"), tab("all", "すべて")),
+    list.length ? h("div", { class: "stack" }, list.map(inquiryCard)) : h("div", { class: "panel empty" }, h("p", null, S.inqFilter === "open" ? "未返信のお問い合わせはありません。" : "該当するお問い合わせはありません。")));
+}
+function inquiryCard(q) {
+  const draft = S.aiDrafts[q.id] ?? q.reply ?? "";
+  const ta = h("textarea", { id: "reply-" + q.id, rows: 7, placeholder: "返信文（AIに下書きしてもらうか、直接書いてください）", oninput: e => S.aiDrafts[q.id] = e.target.value }, draft);
+  const note = h("p", { class: "ainote", style: "margin:0" });
+  const catalog = S.products.map(p => `${p.name}（${p.unit || ""}${p.price}円、在庫${p.stock}、アレルギー:${(p.allergens || []).join("・") || "なし"}、日持ち:${p.shelf || "?"}）`).join("\n");
+  const btn = h("button", { class: "btn ai sm", disabled: !sample, onclick: async () => {
+    btn.disabled = true; note.textContent = "返信案を考えています…";
+    const prompt = `あなたは焼き菓子店「はなまる商店」（店長：佐藤）のお客様対応の下書き係です。次のお問い合わせへの返信文を、ていねいで温かい日本語で書いてください。\n\nお店の情報:\n- 送料全国一律${SHIP_FEE}円、${FREE_OVER}円以上で送料無料、常温便\n- 注文から3日以内に発送、ギフト包装・のし・メッセージカード無料\n- 同じ工房で小麦・卵・乳を扱っている\n- 商品一覧:\n${catalog}\n\nお問い合わせ（${q.name}）:\n${q.body}\n\nルール:\n- 商品一覧とお店の情報にあることだけで答える。分からないこと（入荷日、特別対応の可否など）は約束せず「確認してご連絡します」とする。\n- アレルギーの質問には、該当商品の表示を示し、同じ工房で扱っていることも伝える。\n- 宛名から始め、最後は「はなまる商店　佐藤」で締める。250字程度。返信文だけを出力。`;
+    try { await sample(prompt, { onText: ({ text }) => { ta.value = text; S.aiDrafts[q.id] = text; } }); note.textContent = "下書きです。日付や約束ごとを確認してから送ってください。"; }
+    catch (e) { if (e.text) ta.value = e.text; note.textContent = aiErr(e); }
+    finally { btn.disabled = false; }
+  } }, "AIで返信案をつくる");
+  return h("article", { class: "panel inq" },
+    h("div", { class: "meta" }, h("b", null, q.name), h("span", { class: "muted small num" }, fmtDate(q.createdAt)), q.contact ? h("span", { class: "muted small" }, q.contact) : null,
+      h("span", { class: "pill " + (q.status === "done" ? "st-shipped" : "st-new") }, q.status === "done" ? "返信済み" : "未返信")),
+    h("blockquote", null, q.body),
+    ta, sample ? null : aiUnavailable(), note,
+    h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, btn,
+      h("button", { class: "btn sm", onclick: () => copy(ta.value, ta) }, "返信文をコピー"),
+      q.status !== "done" ? h("button", { class: "btn primary sm", onclick: async () => { try { await store.update("inquiries", q.id, { status: "done", reply: ta.value }); delete S.aiDrafts[q.id]; toast("返信済みにしました"); } catch { toast("保存できませんでした"); } } }, "返信済みにする")
+        : h("button", { class: "btn sm", onclick: () => store.update("inquiries", q.id, { status: "open" }) }, "未返信に戻す")));
+}
+function openManualInquiry() {
+  const f = { name: "", contact: "", body: "" };
+  modal(h("div", { class: "mhead" }, h("h2", null, "DM・電話の相談をメモ"), h("button", { class: "btn ghost", onclick: closeLayer }, "閉じる")),
+    h("form", { class: "stack", onsubmit: async e => { e.preventDefault(); try { await store.add("inquiries", { createdAt: Date.now(), name: f.name || "お名前なし", contact: f.contact, body: f.body, status: "open", reply: "" }); toast("登録しました"); closeLayer(); } catch { toast("保存できませんでした"); } } },
+      h("div", { class: "grid2" }, h("label", { class: "field" }, h("span", null, "お名前"), h("input", { type: "text", id: "mi-name", oninput: e => f.name = e.target.value })),
+        h("label", { class: "field" }, h("span", null, "連絡先 ", h("em", null, "@アカウント名・電話など")), h("input", { type: "text", id: "mi-contact", oninput: e => f.contact = e.target.value }))),
+      h("label", { class: "field" }, h("span", null, "相談の内容"), h("textarea", { id: "mi-body", required: true, oninput: e => f.body = e.target.value })),
+      h("div", { style: "text-align:right" }, h("button", { class: "btn primary", type: "submit" }, "登録する"))));
+}
+
+/* ---------- modal ---------- */
+function modal(...kids) {
+  $("#layer").replaceChildren(h("div", { class: "scrim center", id: "modal", onclick: e => { if (e.target.id === "modal") closeLayer(); } }, h("div", { class: "modal", role: "dialog", "aria-modal": "true" }, kids)));
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#layer").firstChild) closeLayer(); });
+
+boot();
+</script>
+
+</body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEP1 画面設計書 一覧</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#a65a26;--accent-soft:#f6e7da;--step1:#4f7a40;--step1-soft:#e9f1e4;--step2:#3f6f9a;--step2-soft:#e4edf6;--line:#e8ded3;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+a{color:var(--accent)}a:hover{color:#7a3f17}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:26px;margin:8px 0 4px}h1 .id{font-size:15px;color:var(--muted);display:block;font-weight:600}
+h2{font-size:18px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--step1)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0}
+.meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--step1-soft);white-space:nowrap}
+ul,ol{padding-left:1.4em}li{margin:3px 0}
+.s2 li{color:var(--step2)}
+.note{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:10px;padding:10px 14px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;font-size:14px;gap:12px}
+.legend span{display:inline-block;margin-right:16px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="設計書の移動"><a href="index.html">画面設計書の一覧</a><a href="screen_flow.html">画面遷移図</a><a href="https://claude.ai/artifact/Hinufpm2JPirRmbY1CyAJo">画面の紙芝居</a></nav>
+<main>
+<h1><span class="id">はなまる商店 STEP1</span>画面設計書　一覧</h1>
+<p>更新日：2026-12-05。CLAUDE.md の STEP1（今の業務のシステム化）の画面を、1画面1つの設計書にまとめたもの。各設計書には md 版と html 版がある（内容は同じ）。</p>
+<h2>画面の一覧</h2><div class="box"><table><thead><tr><th>画面ID</th><th>画面名</th><th>紙芝居</th><th>使う人</th><th>md 版</th></tr></thead><tbody><tr><td>SCR-00</td><td><a href="SCR-00_login.html">ログイン</a></td><td>⓪</td><td>全員（ログイン前）</td><td><a href="SCR-00_login.md">SCR-00_login.md</a></td></tr><tr><td>SCR-01</td><td><a href="SCR-01_home.html">ホーム（今日やること）</a></td><td>①</td><td>店長・スタッフ</td><td><a href="SCR-01_home.md">SCR-01_home.md</a></td></tr><tr><td>SCR-02</td><td><a href="SCR-02_production.html">今日の製造数</a></td><td>②</td><td>店長・スタッフ</td><td><a href="SCR-02_production.md">SCR-02_production.md</a></td></tr><tr><td>SCR-03</td><td><a href="SCR-03_order-form.html">電話注文の登録</a></td><td>③</td><td>店長・スタッフ</td><td><a href="SCR-03_order-form.md">SCR-03_order-form.md</a></td></tr><tr><td>SCR-04</td><td><a href="SCR-04_orders.html">注文一覧</a></td><td>④</td><td>店長・スタッフ</td><td><a href="SCR-04_orders.md">SCR-04_orders.md</a></td></tr><tr><td>SCR-05</td><td><a href="SCR-05_closing.html">閉店後の残数入力</a></td><td>⑤</td><td>店長・スタッフ</td><td><a href="SCR-05_closing.md">SCR-05_closing.md</a></td></tr><tr><td>SCR-06</td><td><a href="SCR-06_sales.html">売上</a></td><td>⑥</td><td>店長</td><td><a href="SCR-06_sales.md">SCR-06_sales.md</a></td></tr><tr><td>SCR-07</td><td><a href="SCR-07_products.html">商品と在庫</a></td><td>⑦</td><td>店長（スタッフは見るだけ）</td><td><a href="SCR-07_products.md">SCR-07_products.md</a></td></tr><tr><td>SCR-08</td><td><a href="SCR-08_instagram.html">Instagram 投稿文の下書き</a></td><td>⑧</td><td>店長</td><td><a href="SCR-08_instagram.md">SCR-08_instagram.md</a></td></tr><tr><td>SCR-09</td><td><a href="SCR-09_users.html">利用者の管理</a></td><td>⑨</td><td>店長</td><td><a href="SCR-09_users.md">SCR-09_users.md</a></td></tr><tr><td>SCR-10</td><td><a href="SCR-10_product-form.html">商品の登録</a></td><td>⑩</td><td>店長</td><td><a href="SCR-10_product-form.md">SCR-10_product-form.md</a></td></tr><tr><td>SCR-11</td><td><a href="SCR-11_settings.html">お店の設定</a></td><td>—（紙芝居なし）</td><td>店長</td><td><a href="SCR-11_settings.md">SCR-11_settings.md</a></td></tr></tbody></table></div>
+<h2>役割ごとに使える画面</h2><div class="box"><table><thead><tr><th>画面</th><th>店長</th><th>スタッフ</th></tr></thead><tbody><tr><td><a href="SCR-00_login.html">SCR-00</a> ログイン</td><td>○</td><td>○</td></tr><tr><td><a href="SCR-01_home.html">SCR-01</a> ホーム（今日やること）</td><td>○</td><td>○（昨日の売上・利用者・設定は表示しない）</td></tr><tr><td><a href="SCR-02_production.html">SCR-02</a> 今日の製造数</td><td>○</td><td>○</td></tr><tr><td><a href="SCR-03_order-form.html">SCR-03</a> 電話注文の登録</td><td>○</td><td>○</td></tr><tr><td><a href="SCR-04_orders.html">SCR-04</a> 注文一覧</td><td>○</td><td>○</td></tr><tr><td><a href="SCR-05_closing.html">SCR-05</a> 閉店後の残数入力</td><td>○（確定のやり直しも可）</td><td>○</td></tr><tr><td><a href="SCR-06_sales.html">SCR-06</a> 売上</td><td>○</td><td>×</td></tr><tr><td><a href="SCR-07_products.html">SCR-07</a> 商品と在庫</td><td>○</td><td>△ 見るだけ</td></tr><tr><td><a href="SCR-08_instagram.html">SCR-08</a> Instagram 投稿文の下書き</td><td>○</td><td>×</td></tr><tr><td><a href="SCR-09_users.html">SCR-09</a> 利用者の管理</td><td>○</td><td>×</td></tr><tr><td><a href="SCR-10_product-form.html">SCR-10</a> 商品の登録</td><td>○</td><td>×</td></tr><tr><td><a href="SCR-11_settings.html">SCR-11</a> お店の設定</td><td>○</td><td>×</td></tr></tbody></table></div>
+<p>スタッフが使えない画面の URL を開いたときは「この画面は店長だけが使えます」と出してホームへ戻す。</p>
+<h2>全画面共通のきまり</h2><div class="box"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>画面の大きさ</td><td>スマホのブラウザで縦向きに使う（幅 360〜430px を基本）。パソコンでは中央に同じ幅で表示する。</td></tr><tr><td>文字とボタン</td><td>本文 15px 以上、ボタンや押せるところは 44px 以上。専門用語を使わず、やさしい日本語で書く。</td></tr><tr><td>ヘッダー</td><td>見出しと補足。前の画面に戻る画面は左上に「‹ もどる」。</td></tr><tr><td>タブバー（画面の下）</td><td>店長：ホーム／注文／売上／商品。スタッフ：ホーム／注文／商品。ログイン画面には出さない。</td></tr><tr><td>色の使い方</td><td>主な操作はオレンジ（#B4410A）、状態「準備完了」や「明日も販売」は青、「受付」や「廃棄」はオレンジのラベル。色だけで区別せず、文字でも出す。</td></tr><tr><td>短いお知らせ</td><td>保存や状態の変更のあとは、画面下に短く結果を出す。取り消せる操作には「元にもどす」を付ける。</td></tr><tr><td>入力のエラー</td><td>まちがえた欄を赤い枠にし、その下にどう直せばよいかを書く。</td></tr><tr><td>通信できないとき</td><td>「インターネットにつながっていません」と出し、入力中の数は端末に一時保存して消さない。</td></tr><tr><td>日付</td><td>日本時間で扱う。日付は「12月5日（土）」、短いときは「12/5」。</td></tr><tr><td>定休日</td><td>設定で持つ（初期値 水曜。SCR-11 で店長が変える）。前の営業日の計算や受け取り日の選択に使う。</td></tr></tbody></table></div>
+<h2 id="data">データの一覧</h2><div class="box"><table><thead><tr><th>データ名</th><th>名前</th><th>主な項目</th></tr></thead><tbody><tr><td>users</td><td>利用者</td><td>名前、ログインID、パスワードのハッシュ、役割（店長／スタッフ）、利用中かどうか</td></tr><tr><td>products</td><td>商品</td><td>商品名、価格、賞味期限の日数、アレルゲン、原材料、内容量、保存方法、写真、ネット出品の対象、販売中かどうか、並び順</td></tr><tr><td>lots</td><td>製造ロット</td><td>商品、製造日、期限日、作った数、残り数</td></tr><tr><td>daily_production</td><td>製造数</td><td>日付、商品、製造数、確定した人・日時</td></tr><tr><td>daily_closing</td><td>閉店後の記録</td><td>日付、商品、前日の残り、製造数、並べた数、残り、明日に回す数、期限切れの廃棄数、試食・割れなど、売れた数、価格、売上金額、確定した人・日時</td></tr><tr><td>orders</td><td>注文</td><td>窓口（店頭／電話／ネット）、お名前、電話番号、受け取り日・時間、状態、メモ、合計金額、登録した人</td></tr><tr><td>order_items</td><td>注文の明細</td><td>注文、商品、数、登録時の価格</td></tr><tr><td>stock_adjustments</td><td>在庫修正の記録</td><td>商品、増減、直した人、日時</td></tr><tr><td>settings</td><td>設定</td><td>お知らせする在庫数（初期値 5）、定休日（初期値 水曜）。店長が SCR-11 で変える。AI のモデル ID は .env の ANTHROPIC_MODEL</td></tr></tbody></table></div>
+<p>データの構造は STEP2 を見越して、注文に「窓口（店頭／電話／ネット）」を持たせ、注文の状態を増やせるようにしておく。</p>
+</main>
+</body>
+</html>
