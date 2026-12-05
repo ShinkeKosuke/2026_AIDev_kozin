@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなまる商店 STEP1 作業の記録（2026-12-05）</title>
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--text:#2f2a25;--muted:#6f655b;--accent:#B4410A;--accent-soft:#FFF4EC;--line:#e8ded3;--ok:#4f7a40;--ok-soft:#e9f1e4;--warn:#a4462f;--warn-soft:#fbe9e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75;font-size:15px}
+main{max-width:900px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:26px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 24px}
+h2{font-size:18px;margin:36px 0 12px;padding-left:10px;border-left:5px solid var(--accent)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.summary b{display:block;font-size:22px;color:var(--accent)}
+.summary span{font-size:13px;color:var(--muted)}
+ol.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:52px}
+.timeline li{position:relative;margin:0 0 18px;padding-left:22px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline li.before::before{background:var(--muted)}
+.timeline time{position:absolute;left:-62px;top:2px;width:48px;text-align:right;font-size:13px;font-weight:700;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.card h3{font-size:16px;margin:0 0 2px}
+.ask{font-size:13px;color:var(--muted);margin:0 0 6px}
+.card ul{margin:0;padding-left:1.3em}.card li{margin:2px 0}
+.phase{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.p-req{background:#e4edf6;color:#2f5a80}.p-des{background:#efe6f5;color:#674080}.p-imp{background:var(--accent-soft);color:var(--accent)}.p-test{background:var(--ok-soft);color:var(--ok)}.p-org{background:#eeeae4;color:#5a5048}
+.fix{background:var(--warn-soft);border:1px solid #efc7bb;border-radius:8px;padding:4px 10px;margin-top:6px;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);white-space:nowrap}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f3eee7;border-radius:4px;padding:0 4px}
+</style>
+</head>
+<body>
+<main>
+<h1>はなまる商店 STEP1 作業の記録</h1>
+<p class="lead">2026-12-05（土）。はじめの4つは前のセッションで行ったこと（時刻なし）、そのあとは 17:41〜22:45（日本時間）のセッションで行ったことを、依頼の順に並べたものです。</p>
+
+<div class="summary">
+  <div><b>12画面</b><span>SCR-00〜11 を実装</span></div>
+  <div><b>70件</b><span>自動テスト（すべて合格）</span></div>
+  <div><b>28ファイル</b><span>画面設計書・遷移図（md・html）</span></div>
+  <div><b>3コンテナ</b><span>nginx・Next.js・MySQL（Docker）</span></div>
+</div>
+
+<h2>時系列</h2>
+<ol class="timeline">
+  <li class="before"><time>①</time><div class="card">
+    <h3>ペルソナから要件を整理<span class="phase p-req">要件定義</span></h3>
+    <ul><li>ペルソナをそのまま AI に渡し、要件を整理した md を作成させた</li><li>そのときの出力物は <code>01_requirements/初回にペルソナをそのまま渡し、要件を整理してもらった際の出力物/</code> に保存</li></ul>
+  </div></li>
+
+  <li class="before"><time>②</time><div class="card">
+    <h3>AI からの質問に回答<span class="phase p-req">要件定義</span></h3>
+    <ul><li>整理した要件について AI から質問がいくつか来たので、その回答を AI に返した</li></ul>
+  </div></li>
+
+  <li class="before"><time>③</time><div class="card">
+    <h3>アプリの作成を開始 → 中止<span class="phase p-imp">実装</span></h3>
+    <ul><li>AI がアプリの作成を始めたが、Python で作っていたため止めた（セッションを削除）</li></ul>
+  </div></li>
+
+  <li class="before"><time>④</time><div class="card">
+    <h3>Claude のセッションを立ち上げ直し<span class="phase p-org">整理</span></h3>
+    <ul><li>新しいセッションで始め直した（ここから下が、このセッションで行ったこと）</li></ul>
+  </div></li>
+
+  <li><time>17:41</time><div class="card">
+    <h3>画面の紙芝居<span class="phase p-req">要件定義</span></h3>
+    <p class="ask">依頼：アプリの作成は、まず画面の紙芝居を出力してほしい</p>
+    <ul><li>CLAUDE.md の要件をもとに、STEP1 の画面の紙芝居を作成</li><li>「実装の前に紙芝居を出す」を作業のきまりとして記憶</li></ul>
+  </div></li>
+
+  <li><time>18:05</time><div class="card">
+    <h3>ログイン・利用者の管理と、前日の残りのルールを追加<span class="phase p-req">要件定義</span></h3>
+    <p class="ask">依頼：ログイン画面と複数ユーザーの管理画面を追加。残りは賞味期限で「翌日も販売／廃棄」に分ける</p>
+    <ul><li>商品に「賞味期限（製造日から○日）」を持たせ、閉店後の残りを自動で判定する形に整理</li><li>紙芝居・CLAUDE.md・requirements.html を更新</li></ul>
+  </div></li>
+
+  <li><time>18:21</time><div class="card">
+    <h3>画面設計書と画面遷移図<span class="phase p-des">設計</span></h3>
+    <p class="ask">依頼：1画面1設計書で、md と html の両方を作る。画面遷移図も作る</p>
+    <ul><li>SCR-00〜10 の設計書（目的・レイアウト・入力項目・業務ルール・メッセージ・権限など）を作成</li><li>設計書はスクリプトで元データから作る形にした</li><li>確認で決まった点（権限・定休日・ログインのきまりなど）を各ファイルに反映</li></ul>
+  </div></li>
+
+  <li><time>18:38</time><div class="card">
+    <h3>技術方針の提案と環境の決定<span class="phase p-des">設計</span></h3>
+    <p class="ask">依頼：技術方針を提案して md と html で出力。環境は Docker・Next.js・MySQL・nginx、ローカルで動かす</p>
+    <ul><li>技術提案（構成・フォルダ・DB・業務ルールの置き場所・動かし方）を作成</li><li>決定：WSL の Ubuntu に Docker Engine を直接入れる／AI は Claude Haiku 5.5／確認は PC のブラウザのスマホ表示</li></ul>
+  </div></li>
+
+  <li><time>19:00</time><div class="card">
+    <h3>Docker 環境の構築<span class="phase p-imp">実装</span></h3>
+    <ul><li>Docker を入れるスクリプトを用意 → インストール・WSL の再起動をしてもらった</li><li>nginx・Next.js 16・MySQL 8.4 の3コンテナ、Prisma によるテーブル作成、サンプルデータ（15商品・店長・スタッフ）</li></ul>
+    <p class="fix">起きたこと：nginx の 502 エラー → 中継の設定（バッファ）を直して解決</p>
+  </div></li>
+
+  <li><time>20:10</time><div class="card">
+    <h3>ログイン・ホーム・製造数・閉店後の入力<span class="phase p-imp">実装</span></h3>
+    <p class="ask">依頼：その順番で進めてほしい</p>
+    <ul><li>SCR-00 ログイン（30日保持、5回まちがえたら10分ロック）、SCR-01 ホーム</li><li>SCR-02 今日の製造数（前日の売れた数が初期値）、SCR-05 閉店後の残数入力（売れた数・期限切れの廃棄を自動計算）</li></ul>
+  </div></li>
+
+  <li><time>20:20</time><div class="card">
+    <h3>電話注文の登録・注文一覧<span class="phase p-imp">実装</span></h3>
+    <ul><li>SCR-03 電話注文の登録、SCR-04 注文一覧（状態：受付 → 準備完了 → 受け渡し済み）</li><li>画面確認用のデモデータ（<code>npm run db:demo</code>）</li></ul>
+  </div></li>
+
+  <li><time>20:55</time><div class="card">
+    <h3>状況の報告と、残りの画面をまとめて作成<span class="phase p-imp">実装</span><span class="phase p-test">テスト</span></h3>
+    <p class="ask">依頼：状況を日本語で教えて／残り4つは承認を待たずに作ってよい</p>
+    <ul><li>SCR-06 売上（日・週・月、曜日ごとのグラフ、よく売れた商品）</li><li>SCR-07 商品と在庫（−／＋、元にもどす、Excel の取り込み）、SCR-10 商品の登録（写真の縮小、販売をやめる／再開）</li><li>SCR-09 利用者の管理（追加、役割、パスワードの作り直し、利用停止）</li><li>SCR-08 Instagram 投稿文の下書き（AI は紹介文とハッシュタグだけ。原材料・アレルゲン・賞味期限は登録データをそのまま入れる）</li><li>nginx 経由で全機能を操作し、DB の中身まで確認。確認後にデータを元に戻した</li></ul>
+  </div></li>
+
+  <li><time>22:11</time><div class="card">
+    <h3>画面設計書に追加分を反映<span class="phase p-des">設計</span></h3>
+    <p class="ask">依頼：画面設計書にも追加分を反映してほしい</p>
+    <ul><li>実装で増えた点（再開ボタン、ひな形のダウンロード、Excel の読み方、メッセージなど）を設計書へ反映</li><li>Instagram の下書きへの入口を「商品の変更画面から」に合わせて遷移図を修正</li></ul>
+    <p class="fix">ミス：最初に設計書を手で直してしまった（きまりでは元データから作り直す）→ 次の作業で元データに入れ直して解消</p>
+  </div></li>
+
+  <li><time>22:15</time><div class="card">
+    <h3>フォルダを工程ごとに整理<span class="phase p-org">整理</span></h3>
+    <p class="ask">依頼：要件定義・設計・実装・テストでフォルダを分けてほしい</p>
+    <ul><li><code>01_requirements/</code>・<code>02_design/</code>・<code>03_implementation/</code>・<code>04_test/</code> に分割</li><li>データが消えないよう Docker のプロジェクト名を固定。テストのコードは <code>04_test/unit/</code> からコンテナへ渡す形に</li><li>CLAUDE.md・README・技術提案のパスを更新。移動後も全画面が開き、テストが通ることを確認</li></ul>
+  </div></li>
+
+  <li><time>22:28</time><div class="card">
+    <h3>STEP1 の残りの確認<span class="phase p-req">要件定義</span></h3>
+    <p class="ask">質問：STEP1 は完了した感じか</p>
+    <ul><li>要件と照らし合わせ、「設定で変えられる」画面がないこと、バックアップが未作成であることなどを報告</li></ul>
+  </div></li>
+
+  <li><time>22:36</time><div class="card">
+    <h3>お店の設定の画面とバックアップ<span class="phase p-imp">実装</span><span class="phase p-test">テスト</span></h3>
+    <p class="ask">依頼：紙芝居なしで、そのまま作ってほしい</p>
+    <ul><li>SCR-11 お店の設定（定休日・在庫のお知らせの数。定休日に注文があれば知らせる）</li><li><code>scripts/backup.sh</code>・<code>restore.sh</code>（DB と商品写真）。戻せることを確認</li><li>設計書（SCR-11・遷移図）、CLAUDE.md、requirements.html、技術提案、README を更新</li></ul>
+    <p class="fix">あわせて修正：「定休日なし」を保存すると日曜が定休日になる不具合</p>
+  </div></li>
+
+  <li><time>22:44</time><div class="card">
+    <h3>この記録の作成<span class="phase p-org">整理</span></h3>
+  </div></li>
+</ol>
+
+<h2>STEP1 で残っていること</h2>
+<table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>ブラウザでの確認</td><td>ブラウザの中だけで動く部分（元にもどす、Excel 取り込みの小窓、写真のプレビュー、パスワードの小窓、コピー、設定の曜日ボタン）を実際に触る</td></tr>
+<tr><td>AI の確認</td><td><code>03_implementation/.env</code> に <code>ANTHROPIC_API_KEY</code> を入れ、<code>docker compose restart app</code> のあと、下書きが作れるか確かめる</td></tr>
+<tr><td>佐藤さんの回答待ち</td><td>今の Excel の項目、営業時間（今は仮に 10:00〜18:00）、試食や割れの頻度</td></tr>
+<tr><td>実際の運用</td><td>「毎日の入力が10分以内」「1か月続く」は使ってみて判断。お店のスマホから使う方法は別に決める</td></tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>
